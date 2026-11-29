@@ -11,8 +11,8 @@ const STAGES = ['assigned','generating','lead_review','revisions','sent_dubai','
 const STAGE_LABEL = {assigned:'Assigned',generating:'Generating',lead_review:'Lead Review',revisions:'Revisions',sent_dubai:'Sent to Dubai',approved:'Approved'};
 
 const I18N = {
-  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت'},
-  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage'}
+  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة'},
+  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data'}
 };
 let lang = localStorage.getItem('aplc_lang') || 'ar';
 let theme = localStorage.getItem('aplc_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -229,8 +229,8 @@ function errMsg(e){
 function showError(e){ const el = $('#err'); if(el){ el.textContent = errMsg(e); el.style.display = 'block'; } else alert(errMsg(e)); }
 async function refresh(){ D = await Store.getAll(token); render(); }
 async function act(action, payload){ try{ await Store.mutate(token, action, payload); await refresh(); }catch(e){ showError(e); } }
-function setLang(l){ lang = l; localStorage.setItem('aplc_lang', l); applyChrome(); render(); }
-function setTheme(th){ theme = th; localStorage.setItem('aplc_theme', th); applyChrome(); render(); }
+function setLang(l){ lang = l; localStorage.setItem('aplc_lang', l); applyChrome(); if(D) render(); else boot(); }
+function setTheme(th){ theme = th; localStorage.setItem('aplc_theme', th); applyChrome(); if(D) render(); else boot(); }
 function setTab(tb){ tab = tb; render(); }
 async function doLogout(){ try{ await Store.logout(token); }catch(e){} token = ''; D = null; localStorage.removeItem('aplc_token'); boot(); }
 async function doLogin(){
@@ -262,9 +262,9 @@ async function boot(){
     <label>${t('code')}</label><input id="g-code" type="password" autocomplete="current-password">
     <div class="row" style="margin-top:14px">
       <button class="btn" onclick="${has ? 'doLogin()' : 'doSetup()'}">${has ? t('login') : t('setup')}</button>
-      ${!LIVE && !has ? '<button class="btn ghost" onclick="doDemoSeed()">بيانات تجريبية سريعة</button>' : ''}
+      ${!LIVE && !has ? `<button class="btn ghost" onclick="doDemoSeed()">${t('demoSeed')}</button>` : ''}
     </div>
-    <p class="small">${has ? 'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.' : 'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.'}</p>
+    <p class="small">${has ? t('gateLoginHint') : t('gateSetupHint')}</p>
     ${!LIVE ? '<div class="notice">وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.</div>' : ''}
   </div><div class="footer">Different Businesses. One Vision.</div></div>`;
 }
