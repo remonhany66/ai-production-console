@@ -14,6 +14,16 @@ const I18N = {
   ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة',configHint:'تأكد من تشغيل supabase/schema.sql ومن قيم config.js.',localNotice:'وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.',noPriorities:'لا أولويات عاجلة الآن.',withinBudget:'ضمن الميزانية',overBudget:'تجاوز الميزانية',warning80:'80%+',noDeadlines:'لا مواعيد مضبوطة.',noTeam:'لا فريق بعد.',lateBy:'متأخر {n} يوم',today:'اليوم',inDays:'بعد {n} يوم',reviewPrefix:'مراجعة',revisionsPrefix:'تعديلات',latePrefix:'متأخر',creditsPrefix:'كريديت',cityClocks:'ساعات المدن',overlapTitle:'مكتشف التداخل (بتوقيت القاهرة)',overlapHint:'أخضر: الكل داخل 09:00–18:00 · أصفر: داخل 07:00–21:00 · باهت: تجنّب',meetingsTitle:'الاجتماعات',noMeetings:'لا اجتماعات.',newMeeting:'اجتماع جديد',title:'العنوان',notes:'ملاحظات',add:'إضافة',followTask:'مهمة متابعة',captionText:'كابشن (النص)',captionTranslation:'الترجمة',addCaption:'إضافة كابشن',deleteMeeting:'حذف الاجتماع',savedCaptionsNote:'سجل LiveKit أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.',lkTitle:'غرفة LiveKit — فيديو وترجمة صوتية لايف',lkIntro:'اجتماع فيديو عبر LiveKit مع ترجمة صوتية فورية بين لغات متعددة. يسمع التطبيق كلامك، يترجمه، يرسله عبر LiveKit Data Channel، وينطقه عند المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة.',lkSetup:'إعداد LiveKit غير مكتمل: املأ LIVEKIT_URL وLIVEKIT_TOKEN_ENDPOINT في config.js، أو ضع LIVEKIT_TEST_TOKEN قصير العمر للاختبار. سر LiveKit لا يوضع في الواجهة أبدًا.',lkSdkMissing:'مكتبة LiveKit لم تُحمّل. تحقق من الاتصال أو حدّث الصفحة.',lkRoom:'اسم/كود الغرفة',lkParticipant:'اسم المشارك',lkConnection:'حالة الاتصال',lkConnect:'اتصال',lkDisconnect:'قطع الاتصال',lkMicOn:'تشغيل الميكروفون',lkMicOff:'كتم الميكروفون',lkCamOn:'تشغيل الكاميرا',lkCamOff:'إيقاف الكاميرا',lkScreenStart:'مشاركة الشاشة',lkScreenStop:'إيقاف المشاركة',lkConnected:'متصل بـ LiveKit',lkDisconnected:'غير متصل',lkConnecting:'جارٍ الاتصال بـ LiveKit…',lkSource:'لغة المصدر',lkTarget:'لغة الهدف',lkListenStart:'بدء الاستماع',lkListenStop:'إيقاف الاستماع',lkSpeakAuto:'النطق التلقائي عند الاستقبال',lkVoice:'صوت النطق',lkDefaultVoice:'الصوت الافتراضي',lkNoVoice:'لا يوجد صوت مناسب للغة الهدف على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق بدقة.',lkInterim:'النص الجاري سماعه',lkManual:'تجربة يدوية / إرسال نص للغرفة',lkManualPlaceholder:'اكتب عبارة بلغة المصدر',lkTranslateSend:'ترجم وأرسل',lkClearLog:'مسح السجل',lkLog:'سجل المحادثة',lkNoEntries:'لا مقاطع بعد. اتصل بالغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.',lkLocalOnly:'ترجمة محلية فقط — اتصل بـ LiveKit لإرسالها لبقية المشاركين.',lkSent:'أُرسلت الترجمة عبر LiveKit.',lkListening:'جارٍ الاستماع… تحدث الآن.',lkStopped:'توقف الاستماع.',lkSpeechUnsupported:'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.',lkMicDenied:'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.',lkSpeechError:'خطأ في التعرف على الصوت',lkTranslateFail:'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.',lkVideo:'فيديو الاجتماع',lkNoParticipants:'لا مشاركين بعد. اتصل بالغرفة لبدء الفيديو.',lkYou:'أنت',lkTokenFail:'تعذر الحصول على توكن LiveKit',lkConnectFail:'تعذر الاتصال بـ LiveKit',lkDataFail:'تعذر إرسال الترجمة عبر LiveKit'},
   en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data',configHint:'Check that supabase/schema.sql ran and config.js values are correct.',localNotice:'Local demo mode: data stays on this device only. Fill config.js with Supabase values for multi-device sync.',noPriorities:'No urgent priorities now.',withinBudget:'Within budget',overBudget:'Over budget',warning80:'80%+',noDeadlines:'No deadlines set.',noTeam:'No team yet.',lateBy:'{n} days late',today:'Today',inDays:'In {n} days',reviewPrefix:'Review',revisionsPrefix:'Revisions',latePrefix:'Late',creditsPrefix:'Credits',cityClocks:'City clocks',overlapTitle:'Overlap finder (Cairo time)',overlapHint:'Green: everyone within 09:00–18:00 · Yellow: within 07:00–21:00 · Faded: avoid',meetingsTitle:'Meetings',noMeetings:'No meetings.',newMeeting:'New meeting',title:'Title',notes:'Notes',add:'Add',followTask:'Follow-up task',captionText:'Caption (text)',captionTranslation:'Translation',addCaption:'Add caption',deleteMeeting:'Delete meeting',savedCaptionsNote:'The LiveKit log above is live in-session; manual captions here stay saved with the meeting when needed.',lkTitle:'LiveKit room — video and live voice translation',lkIntro:'LiveKit video meeting with instant voice translation across multiple languages. The app hears your speech, translates it, sends it over the LiveKit Data Channel, and speaks it for listeners when speech is enabled. Translation quality depends on audio clarity and the service.',lkSetup:'LiveKit setup is incomplete: fill LIVEKIT_URL and LIVEKIT_TOKEN_ENDPOINT in config.js, or set a short-lived LIVEKIT_TEST_TOKEN for testing. Never put the LiveKit secret in the frontend.',lkSdkMissing:'The LiveKit SDK did not load. Check the connection or refresh the page.',lkRoom:'Room name/code',lkParticipant:'Participant name',lkConnection:'Connection status',lkConnect:'Connect',lkDisconnect:'Disconnect',lkMicOn:'Unmute microphone',lkMicOff:'Mute microphone',lkCamOn:'Turn camera on',lkCamOff:'Turn camera off',lkScreenStart:'Share screen',lkScreenStop:'Stop sharing',lkConnected:'Connected to LiveKit',lkDisconnected:'Disconnected',lkConnecting:'Connecting to LiveKit…',lkSource:'Source language',lkTarget:'Target language',lkListenStart:'Start listening',lkListenStop:'Stop listening',lkSpeakAuto:'Speak translations automatically',lkVoice:'Speech voice',lkDefaultVoice:'Default voice',lkNoVoice:'No suitable voice for the target language on this device; the browser may use a default voice or speak inaccurately.',lkInterim:'Live heard text',lkManual:'Manual test / send text to room',lkManualPlaceholder:'Type a phrase in the source language',lkTranslateSend:'Translate and send',lkClearLog:'Clear log',lkLog:'Conversation log',lkNoEntries:'No segments yet. Connect to the room and start listening, or try manual input.',lkLocalOnly:'Local translation only — connect to LiveKit to send it to other participants.',lkSent:'Translation sent over LiveKit.',lkListening:'Listening… speak now.',lkStopped:'Listening stopped.',lkSpeechUnsupported:'Speech recognition is not supported here. Use Chrome or Edge over HTTPS, or type manually.',lkMicDenied:'Microphone permission denied. Enable microphone access for the browser and try again.',lkSpeechError:'Speech recognition error',lkTranslateFail:'Could not translate this segment. Check the connection or try a clearer phrase.',lkVideo:'Meeting video',lkNoParticipants:'No participants yet. Connect to the room to start video.',lkYou:'You',lkTokenFail:'Could not get a LiveKit token',lkConnectFail:'Could not connect to LiveKit',lkDataFail:'Could not send translation over LiveKit'}
 };
+
+Object.assign(I18N.ar, {
+  save:'حفظ', delete:'حذف', copy:'نسخ', cancel:'إلغاء', all:'الكل', myShots:'شوتاتي', empty:'فارغ', noDue:'بدون موعد', creditsLabel:'كريديت', latestUpload:'آخر رفع', fileWord:'ملف', creditsNotesDrive:'كريديت / ملاحظات / رابط Drive', creditsUsed:'الكريديت المستهلك', uploadedFileName:'اسم الملف المرفوع على Drive', driveLink:'رابط Drive', recordLink:'تسجيل الرابط', driveStandaloneNote:'النسخة المستقلة تسجل روابط Drive فقط؛ الرفع نفسه يتم من Drive مباشرة.', approveFinal:'اعتماد نهائي', requestChanges:'طلب تعديلات', newShot:'شوت جديد', description:'الوصف', episode:'الحلقة', type:'النوع', tool:'الأداة', assignee:'المسند إليه', dueDate:'الموعد', addShot:'إضافة شوت', reviewQueue:'قائمة المراجعة', previousRevisions:'تعديلات سابقة', reviewComment:'تعليق مراجعة', comment:'تعليق', approveSendDubai:'اعتماد وإرسال لدبي', gateLocked:'زر الاعتماد مقفول حتى تكتمل فحوص الاستمرارية الثلاثة.', reviewLeadOnly:'المراجعة والاعتماد لليد.', noReviewShots:'لا شوتات بانتظار المراجعة.', withDubaiTitle:'مع دبي', nothingSent:'لا شيء مرسل حاليًا.', episodeProgress:'تقدم الحلقات', noEpisodesYet:'لا حلقات بعد.', scriptBreakdown:'تفكيك سكريبت', scriptLabel:'السكريبت (سطر لكل شوت — INT./EXT. للمكان، NAME: للحوار، close للقطة قريبة)', breakDown:'تفكيك', preview:'معاينة', addToBoard:'إضافة للوحة', noTasks:'لا مهام.', newTask:'مهمة جديدة', bibleTitle:'Continuity Bible', category:'الفئة', descriptionLabel:'الوصف', promptsTitle:'مكتبة البرومبتات', noPrompts:'لا برومبتات.', promptLabel:'البرومبت', shotType:'نوع الشوت', requestsTitle:'طلبات جانبية (تصميم / عروض)', noRequests:'لا طلبات.', reopen:'إعادة فتح', done:'تم', newRequest:'طلب جديد', kind:'النوع', creditsPerEpisode:'الكريديت لكل حلقة', noEpisodes:'لا حلقات.', perTool:'لكل أداة', noConsumption:'لا استهلاك.', perEmployee:'لكل موظف (من كريديت الشوتات)', episodesBudgetsDrive:'الحلقات والميزانيات ومجلد Drive', budget:'الميزانية', due:'موعد', notSet:'غير مضبوط', driveFolder:'مجلد Drive (رابط/معرف)', driveFolderShort:'مجلد Drive', newEpisode:'حلقة جديدة', codeLabel:'الكود', addEpisode:'إضافة حلقة', dailyLog:'سجل الاستهلاك اليومي', noLogs:'لا سجلات.', date:'التاريخ', note:'ملاحظة', record:'تسجيل', dailyUpdate:'تحديث يومي', weeklyStatus:'حالة أسبوعية', copied:'تم النسخ', copyManual:'انسخ يدويًا من النص', openRevisions:'تعديلات مفتوحة', creditsAt:'كريديت {code} عند {pct}%', noneWord:'لا شيء', leadOnly:'لليد فقط.', employeesPermissions:'الموظفون والصلاحيات', employeesHint:'أنت وحدك تنشئ الحسابات بالاسم والوظيفة والكود. الموظف يدخل باسمه كما سجلته + كوده فقط. الإيقاف أو تغيير الكود يقتل الجلسات القديمة فورًا.', active:'نشط', suspended:'موقوف', suspend:'إيقاف', activate:'تفعيل', newCode:'كود جديد', setCode:'تعيين كود', ownLeadAccount:'حسابك (الليد) — لا يمكن إيقافه.', newEmployee:'موظف جديد', jobTitle:'الوظيفة', role:'الدور', createAccount:'إنشاء حساب', character:'الشخصية', location:'المكان', style:'الأسلوب', stageAssigned:'مسند', stageGenerating:'قيد التوليد', stageLeadReview:'مراجعة الليد', stageRevisions:'تعديلات', stageSentDubai:'أُرسل لدبي', stageApproved:'معتمد', statusOpen:'مفتوح', statusDoing:'قيد التنفيذ', statusDone:'تم', roleLead:'ليد', roleEmployee:'موظف', roleCreative:'مدير إبداعي'
+});
+Object.assign(I18N.en, {
+  save:'Save', delete:'Delete', copy:'Copy', cancel:'Cancel', all:'All', myShots:'My shots', empty:'Empty', noDue:'No due date', creditsLabel:'Credits', latestUpload:'Latest upload', fileWord:'file', creditsNotesDrive:'Credits / notes / Drive link', creditsUsed:'Credits used', uploadedFileName:'Uploaded Drive file name', driveLink:'Drive link', recordLink:'Record link', driveStandaloneNote:'The standalone version records Drive links only; upload the file in Drive itself.', approveFinal:'Final approval', requestChanges:'Request changes', newShot:'New shot', description:'Description', episode:'Episode', type:'Type', tool:'Tool', assignee:'Assignee', dueDate:'Due date', addShot:'Add shot', reviewQueue:'Review queue', previousRevisions:'Previous revisions', reviewComment:'Review comment', comment:'Comment', approveSendDubai:'Approve and send to Dubai', gateLocked:'Approval is locked until all three continuity checks are complete.', reviewLeadOnly:'Review and approval are Lead-only.', noReviewShots:'No shots waiting for review.', withDubaiTitle:'With Dubai', nothingSent:'Nothing sent yet.', episodeProgress:'Episode progress', noEpisodesYet:'No episodes yet.', scriptBreakdown:'Script breakdown', scriptLabel:'Script (one shot per line — INT./EXT. for location, NAME: for dialogue, close for close-up)', breakDown:'Break down', preview:'Preview', addToBoard:'Add to board', noTasks:'No tasks.', newTask:'New task', bibleTitle:'Continuity Bible', category:'Category', descriptionLabel:'Description', promptsTitle:'Prompt library', noPrompts:'No prompts.', promptLabel:'Prompt', shotType:'Shot type', requestsTitle:'Side requests (design / decks)', noRequests:'No requests.', reopen:'Reopen', done:'Done', newRequest:'New request', kind:'Kind', creditsPerEpisode:'Credits per episode', noEpisodes:'No episodes.', perTool:'Per tool', noConsumption:'No consumption.', perEmployee:'Per employee (from shot credits)', episodesBudgetsDrive:'Episodes, budgets and Drive folder', budget:'Budget', due:'Due', notSet:'Not set', driveFolder:'Drive folder (link/ID)', driveFolderShort:'Drive folder', newEpisode:'New episode', codeLabel:'Code', addEpisode:'Add episode', dailyLog:'Daily consumption log', noLogs:'No logs.', date:'Date', note:'Note', record:'Record', dailyUpdate:'Daily update', weeklyStatus:'Weekly status', copied:'Copied', copyManual:'Copy manually from the text', openRevisions:'Open revisions', creditsAt:'Credits {code} at {pct}%', noneWord:'none', leadOnly:'Lead only.', employeesPermissions:'Employees and permissions', employeesHint:'Only you create accounts with a name, job and code. Employees sign in with the exact registered name and their code. Suspension or a code change kills old sessions immediately.', active:'Active', suspended:'Suspended', suspend:'Suspend', activate:'Activate', newCode:'New code', setCode:'Set code', ownLeadAccount:'Your Lead account — it cannot be suspended.', newEmployee:'New employee', jobTitle:'Job title', role:'Role', createAccount:'Create account', character:'Character', location:'Location', style:'Style', stageAssigned:'Assigned', stageGenerating:'Generating', stageLeadReview:'Lead Review', stageRevisions:'Revisions', stageSentDubai:'Sent to Dubai', stageApproved:'Approved', statusOpen:'Open', statusDoing:'Doing', statusDone:'Done', roleLead:'Lead', roleEmployee:'Employee', roleCreative:'Head of Creative'
+});
+function stageLabel(st){ return t({assigned:'stageAssigned',generating:'stageGenerating',lead_review:'stageLeadReview',revisions:'stageRevisions',sent_dubai:'stageSentDubai',approved:'stageApproved'}[st] || st); }
+function statusLabel(st){ return t({open:'statusOpen',doing:'statusDoing',done:'statusDone'}[st] || st); }
+function roleLabel(r){ return t({lead:'roleLead',employee:'roleEmployee',creative:'roleCreative'}[r] || r); }
 let lang = localStorage.getItem('aplc_lang') || 'ar';
 let theme = localStorage.getItem('aplc_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -223,8 +233,11 @@ const profileName = id => { const p = (D.profiles||[]).find(x => x.id === id); r
 const episodeCode = id => { const e = (D.episodes||[]).find(x => x.id === id); return e ? (e.code || e.title) : '—'; };
 function errMsg(e){
   const m = String(e && e.message || e);
-  const map = {wrong_code:'الكود غير صحيح',unknown_name:'الاسم غير مسجل',suspended:'الحساب موقوف',invalid_session:'انتهت الجلسة، سجّل الدخول من جديد',lead_only:'هذا الإجراء لليد فقط',creative_only:'هذا الإجراء للمدير الإبداعي فقط',not_your_shot:'هذا الشوت ليس مسندًا إليك',not_your_task:'هذه المهمة ليست لك',continuity_incomplete:'أكمل فحوص الاستمرارية الثلاثة أولًا',review_only:'شوتات المراجعة تتحرك من تبويب المراجعة فقط',bad_move:'حركة غير مسموحة',duplicate_name:'الاسم مسجل من قبل',missing_link:'ضع رابط Drive أولًا',self_lockout:'لا يمكنك إيقاف حسابك',setup_done:'حساب الليد موجود بالفعل',missing_fields:'أكمل الاسم والكود',not_in_review:'الشوت ليس في المراجعة',not_sent:'الشوت لم يُرسل لدبي بعد',not_found:'غير موجود'};
-  return map[m] || m;
+  const maps = {
+    ar:{wrong_code:'الكود غير صحيح',unknown_name:'الاسم غير مسجل',suspended:'الحساب موقوف',invalid_session:'انتهت الجلسة، سجّل الدخول من جديد',lead_only:'هذا الإجراء لليد فقط',creative_only:'هذا الإجراء للمدير الإبداعي فقط',not_your_shot:'هذا الشوت ليس مسندًا إليك',not_your_task:'هذه المهمة ليست لك',continuity_incomplete:'أكمل فحوص الاستمرارية الثلاثة أولًا',review_only:'شوتات المراجعة تتحرك من تبويب المراجعة فقط',bad_move:'حركة غير مسموحة',duplicate_name:'الاسم مسجل من قبل',missing_link:'ضع رابط Drive أولًا',self_lockout:'لا يمكنك إيقاف حسابك',setup_done:'حساب الليد موجود بالفعل',missing_fields:'أكمل الاسم والكود',not_in_review:'الشوت ليس في المراجعة',not_sent:'الشوت لم يُرسل لدبي بعد',not_found:'غير موجود'},
+    en:{wrong_code:'Wrong code',unknown_name:'Name is not registered',suspended:'Account is suspended',invalid_session:'Session ended. Sign in again.',lead_only:'This action is Lead-only',creative_only:'This action is for the Head of Creative only',not_your_shot:'This shot is not assigned to you',not_your_task:'This task is not yours',continuity_incomplete:'Complete the three continuity checks first',review_only:'Review shots move from the Review tab only',bad_move:'Move not allowed',duplicate_name:'Name is already registered',missing_link:'Add a Drive link first',self_lockout:'You cannot suspend your own account',setup_done:'Lead account already exists',missing_fields:'Complete the name and code',not_in_review:'Shot is not in review',not_sent:'Shot has not been sent to Dubai yet',not_found:'Not found'}
+  };
+  return (maps[lang] && maps[lang][m]) || maps.en[m] || m;
 }
 function showError(e){ const el = $('#err'); if(el){ el.textContent = errMsg(e); el.style.display = 'block'; } else alert(errMsg(e)); }
 async function refresh(){ D = await Store.getAll(token); render(); }
@@ -248,14 +261,15 @@ async function doDemoSeed(){
 async function boot(){
   clearInterval(clockTimer);
   let has = false;
-  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">' + t('configHint') + '</p></div></div>'; return; }
+  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><img class="gate-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">' + t('configHint') + '</p></div></div>'; return; }
   if(token){ try{ await refresh(); return; }catch(e){ token = ''; localStorage.removeItem('aplc_token'); } }
   $('#app').innerHTML = `
-  <div class="topbar"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div>
+  <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
     <button class="icon-btn" onclick="setTheme(theme==='dark'?'light':'dark')" aria-label="theme">◐</button>
     <button class="icon-btn" onclick="setLang(lang==='ar'?'en':'ar')">${lang==='ar'?'EN':'ع'}</button></div></div>
   <div class="gate"><div class="card">
+    <img class="gate-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo">
     <h2 style="margin-top:0">${has ? t('login') : t('setup')}</h2>
     <div id="err" class="error" style="display:none"></div>
     <label>${t('name')}</label><input id="g-name" autocomplete="username">
@@ -278,7 +292,7 @@ function render(){
   clearInterval(clockTimer);
   const views = {dashboard:vDashboard,board:vBoard,review:vReview,script:vScript,tasks:vTasks,bible:vBible,credits:vCredits,meetings:vMeetings,prompts:vPrompts,reports:vReports,requests:vRequests,employees:vEmployees};
   $('#app').innerHTML = `
-  <div class="topbar"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative — ${esc(me().name)} (${esc(me().job_title || me().role)})</div></div>
+  <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative — ${esc(me().name)} (${esc(me().job_title || me().role)})</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
     <button class="icon-btn" onclick="setTheme(theme==='dark'?'light':'dark')" aria-label="theme">◐</button>
     <button class="icon-btn" onclick="setLang(lang==='ar'?'en':'ar')">${lang==='ar'?'EN':'ع'}</button>
@@ -348,26 +362,36 @@ function shotCard(s, inReview){
   return `<div class="shot">
     <div class="row"><span class="chip">${esc(episodeCode(s.episode_id))}</span><span class="chip">${esc(s.shot_type)}</span><span class="chip">${esc(s.tool)}</span>${s.revision_count?`<span class="chip warn">Rev ${s.revision_count}</span>`:''}</div>
     <div class="desc">${esc(s.description)}</div>
-    <div class="small">${esc(profileName(s.assignee_id))} · ${s.due_date ? esc(s.due_date) + ' · ' + daysLeft(s.due_date) : 'بدون موعد'} · كريديت: ${s.credits_used||0}</div>
-    ${uploads.length ? `<div class="small">آخر رفع: <a href="${esc(uploads[uploads.length-1].drive_link)}" target="_blank" rel="noopener">v${uploads[uploads.length-1].version} — ${esc(uploads[uploads.length-1].file_name||'ملف')}</a></div>` : ''}
+    <div class="small">${esc(profileName(s.assignee_id))} · ${s.due_date ? esc(s.due_date) + ' · ' + daysLeft(s.due_date) : t('noDue')} · ${t('creditsLabel')}: ${s.credits_used||0}</div>
+    ${uploads.length ? `<div class="small">${t('latestUpload')}: <a href="${esc(uploads[uploads.length-1].drive_link)}" target="_blank" rel="noopener">v${uploads[uploads.length-1].version} — ${esc(uploads[uploads.length-1].file_name||t('fileWord'))}</a></div>` : ''}
     ${!inReview && canMove ? `<div class="row" style="margin-top:8px">
       ${idx > 0 ? `<button class="btn ghost" onclick="act('move_shot',{id:'${s.id}',stage:'${STAGES[idx-1]}'})">◀</button>` : ''}
       ${idx < STAGES.length-1 ? `<button class="btn ghost" onclick="act('move_shot',{id:'${s.id}',stage:'${STAGES[idx+1]}'})">▶</button>` : ''}
     </div>` : ''}
-    ${s.stage === 'sent_dubai' && isCreative() ? `<div class="row" style="margin-top:8px"><button class="btn" onclick="act('approve_final',{id:'${s.id}'})">اعتماد نهائي</button><button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">طلب تعديلات</button></div>` : ''}
-    <details style="margin-top:8px"><summary class="small">كريديت / ملاحظات / رابط Drive</summary>
-      <label>الكريديت المستهلك</label><input id="cr-${s.id}" type="number" value="${s.credits_used||0}">
+    ${s.stage === 'sent_dubai' && isCreative() ? `<div class="row" style="margin-top:8px"><button class="btn" onclick="act('approve_final',{id:'${s.id}'})">${t('approveFinal')}</button><button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">${t('requestChanges')}</button></div>` : ''}
+    <details style="margin-top:8px"><summary class="small">${t('creditsNotesDrive')}</summary>
+      <label>${t('creditsUsed')}</label><input id="cr-${s.id}" type="number" value="${s.credits_used||0}">
       <label>${t('notes')}</label><input id="nt-${s.id}" value="${esc(s.notes||'')}">
-      <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveShotWorking('${s.id}')">حفظ</button></div>
-      <label>اسم الملف المرفوع على Drive</label><input id="uf-${s.id}" placeholder="shot_v1.mp4">
-      <label>رابط Drive</label><input id="ul-${s.id}" placeholder="https://drive.google.com/...">
-      <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="recordUpload('${s.id}')">تسجيل الرابط</button></div>
-      <div class="small">النسخة المستقلة تسجل روابط Drive فقط؛ الرفع نفسه يتم من Drive مباشرة.</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveShotWorking('${s.id}')">${t('save')}</button></div>
+      <label>${t('uploadedFileName')}</label><input id="uf-${s.id}" placeholder="shot_v1.mp4">
+      <label>${t('driveLink')}</label><input id="ul-${s.id}" placeholder="https://drive.google.com/...">
+      <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="recordUpload('${s.id}')">${t('recordLink')}</button></div>
+      <div class="small">${t('driveStandaloneNote')}</div>
     </details>
   </div>`;
 }
-function saveShotWorking(id){ act('save_shot', {id, credits_used: $('#cr-'+id).value, notes: $('#nt-'+id).value}); }
-function recordUpload(id){ act('record_upload', {shot_id:id, file_name: $('#uf-'+id).value, drive_link: $('#ul-'+id).value}); }
+
+function saveEpisode(id){
+  const e = (D.episodes||[]).find(x => x.id === id); if(!e) return;
+  const b = $('#ep-b-' + id), d = $('#ep-d-' + id), dl = $('#ep-dl-' + id);
+  act('save_episode', {id, code:e.code, title:e.title, credit_budget:b ? b.value : e.credit_budget, drive_folder:d ? d.value : e.drive_folder, deadline:dl ? dl.value : e.deadline});
+}
+function copyPrompt(id){
+  const p = (D.prompts||[]).find(x => x.id === id);
+  if(p) copyText(p.body || '');
+}
+function saveShotWorking(id){ const c = $('#cr-'+id), n = $('#nt-'+id); if(!c || !n) return; act('save_shot', {id, credits_used: c.value, notes: n.value}); }
+function recordUpload(id){ const f = $('#uf-'+id), l = $('#ul-'+id); if(!f || !l) return; act('record_upload', {shot_id:id, file_name: f.value, drive_link: l.value}); }
 function vBoard(){
   const eps = D.episodes || [];
   let shots = D.shots || [];
@@ -375,20 +399,20 @@ function vBoard(){
   else if(boardFilter !== 'all') shots = shots.filter(s => s.episode_id === boardFilter);
   return `
   <div class="card"><div class="row">
-    <button class="btn ${boardFilter==='all'?'':'ghost'}" onclick="boardFilter='all';render()">الكل</button>
-    <button class="btn ${boardFilter==='mine'?'':'ghost'}" onclick="boardFilter='mine';render()">شوتاتي</button>
+    <button class="btn ${boardFilter==='all'?'':'ghost'}" onclick="boardFilter='all';render()">${t('all')}</button>
+    <button class="btn ${boardFilter==='mine'?'':'ghost'}" onclick="boardFilter='mine';render()">${t('myShots')}</button>
     ${eps.map(e => `<button class="btn ${boardFilter===e.id?'':'ghost'}" onclick="boardFilter='${e.id}';render()">${esc(e.code)}</button>`).join('')}
   </div>
-  ${isLead() ? `<h3>شوت جديد</h3><div class="form-grid">
-    <div><label>الوصف</label><input id="ns-desc"></div>
-    <div><label>الحلقة</label><select id="ns-ep">${eps.map(e => `<option value="${e.id}">${esc(e.code)} — ${esc(e.title)}</option>`).join('')}</select></div>
-    <div><label>النوع</label><select id="ns-type"><option>Wide</option><option>Close-up</option><option>Dialogue</option><option>Product</option></select></div>
-    <div><label>الأداة</label><select id="ns-tool">${TOOLS.map(x => `<option>${x}</option>`).join('')}</select></div>
-    <div><label>المسند إليه</label><select id="ns-asg"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
-    <div><label>الموعد</label><input id="ns-due" type="date"></div>
-  </div><div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_shot',{description:$('#ns-desc').value,episode_id:$('#ns-ep').value,shot_type:$('#ns-type').value,tool:$('#ns-tool').value,assignee_id:$('#ns-asg').value,due_date:$('#ns-due').value})">إضافة شوت</button></div>` : ''}
+  ${isLead() ? `<h3>${t('newShot')}</h3><div class="form-grid">
+    <div><label>${t('description')}</label><input id="ns-desc"></div>
+    <div><label>${t('episode')}</label><select id="ns-ep">${eps.map(e => `<option value="${e.id}">${esc(e.code)} — ${esc(e.title)}</option>`).join('')}</select></div>
+    <div><label>${t('type')}</label><select id="ns-type"><option>Wide</option><option>Close-up</option><option>Dialogue</option><option>Product</option></select></div>
+    <div><label>${t('tool')}</label><select id="ns-tool">${TOOLS.map(x => `<option>${statusLabel(x)}</option>`).join('')}</select></div>
+    <div><label>${t('assignee')}</label><select id="ns-asg"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+    <div><label>${t('dueDate')}</label><input id="ns-due" type="date"></div>
+  </div><div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_shot',{description:$('#ns-desc').value,episode_id:$('#ns-ep').value,shot_type:$('#ns-type').value,tool:$('#ns-tool').value,assignee_id:$('#ns-asg').value,due_date:$('#ns-due').value})">${t('addShot')}</button></div>` : ''}
   </div>
-  <div class="board">${STAGES.map(st => `<div class="col"><h3>${STAGE_LABEL[st]} (${shots.filter(s=>s.stage===st).length})</h3>${shots.filter(s=>s.stage===st).map(s=>shotCard(s,false)).join('') || '<div class="small">فارغ</div>'}</div>`).join('')}</div>`;
+  <div class="board">${STAGES.map(st => `<div class="col"><h3>${stageLabel(st)} (${shots.filter(s=>s.stage===st).length})</h3>${shots.filter(s=>s.stage===st).map(s=>shotCard(s,false)).join('') || '<div class="small">' + t('empty') + '</div>'}</div>`).join('')}</div>`;
 }
 function vReview(){
   const queue = (D.shots||[]).filter(s => s.stage === 'lead_review');
@@ -397,30 +421,30 @@ function vReview(){
   const epProgress = (D.episodes||[]).map(e => { const all = (D.shots||[]).filter(s=>s.episode_id===e.id); const done = all.filter(s=>s.stage==='approved').length; const pct = all.length?Math.round(done/all.length*100):0;
     return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span class="small">${done}/${all.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`; }).join('');
   return `
-  <div class="card"><h3>قائمة المراجعة (${queue.length})</h3>
+  <div class="card"><h3>${t('reviewQueue')} (${queue.length})</h3>
   ${queue.length ? queue.map(s => { const gate = s.continuity_character && s.continuity_location && s.continuity_style; return `
     <div class="shot"><div class="row"><span class="chip">${esc(episodeCode(s.episode_id))}</span><span class="chip">${esc(s.shot_type)}</span><span class="chip">${esc(s.tool)}</span></div>
-    <div class="desc">${esc(s.description)}</div><div class="small">${esc(profileName(s.assignee_id))} · تعديلات سابقة: ${s.revision_count||0}</div>
+    <div class="desc">${esc(s.description)}</div><div class="small">${esc(profileName(s.assignee_id))} · ${t('previousRevisions')}: ${s.revision_count||0}</div>
     ${comments(s.id)}
     ${isLead() ? `<div class="checks">
-      <label><input type="checkbox" ${s.continuity_character?'checked':''} onchange="act('set_continuity',{id:'${s.id}',character:this.checked})"> Character</label>
-      <label><input type="checkbox" ${s.continuity_location?'checked':''} onchange="act('set_continuity',{id:'${s.id}',location:this.checked})"> Location</label>
-      <label><input type="checkbox" ${s.continuity_style?'checked':''} onchange="act('set_continuity',{id:'${s.id}',style:this.checked})"> Style</label>
+      <label><input type="checkbox" ${s.continuity_character?'checked':''} onchange="act('set_continuity',{id:'${s.id}',character:this.checked})"> ${t('character')}</label>
+      <label><input type="checkbox" ${s.continuity_location?'checked':''} onchange="act('set_continuity',{id:'${s.id}',location:this.checked})"> ${t('location')}</label>
+      <label><input type="checkbox" ${s.continuity_style?'checked':''} onchange="act('set_continuity',{id:'${s.id}',style:this.checked})"> ${t('style')}</label>
     </div>
-    <div class="row"><input id="cm-${s.id}" placeholder="تعليق مراجعة" style="flex:1"><button class="btn ghost" onclick="act('add_comment',{shot_id:'${s.id}',text:$('#cm-${s.id}').value})">تعليق</button></div>
-    <div class="row" style="margin-top:8px"><button class="btn" ${gate?'':'disabled'} onclick="act('approve_send',{id:'${s.id}'})">اعتماد وإرسال لدبي</button>
-    <button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">طلب تعديلات</button></div>
-    ${gate?'':'<div class="small">زر الاعتماد مقفول حتى تكتمل فحوص الاستمرارية الثلاثة.</div>'}` : '<div class="small">المراجعة والاعتماد لليد.</div>'}
-    </div>`; }).join('') : '<div class="small">لا شوتات بانتظار المراجعة.</div>'}
+    <div class="row"><input id="cm-${s.id}" placeholder="${t('reviewComment')}" style="flex:1"><button class="btn ghost" onclick="act('add_comment',{shot_id:'${s.id}',text:$('#cm-${s.id}').value})">${t('comment')}</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" ${gate?'':'disabled'} onclick="act('approve_send',{id:'${s.id}'})">${t('approveSendDubai')}</button>
+    <button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">${t('requestChanges')}</button></div>
+    ${gate?'':'<div class=\"small\">' + t('gateLocked') + '</div>'}` : '<div class=\"small\">' + t('reviewLeadOnly') + '</div>'}
+    </div>`; }).join('') : '<div class=\"small\">' + t('noReviewShots') + '</div>'}
   </div>
-  <div class="card"><h3>مع دبي (${sent.length})</h3>${sent.length ? sent.map(s => shotCard(s,true)).join('') : '<div class="small">لا شيء مرسل حاليًا.</div>'}</div>
-  <div class="card"><h3>تقدم الحلقات</h3>${epProgress || '<div class="small">لا حلقات بعد.</div>'}</div>`;
+  <div class="card"><h3>${t('withDubaiTitle')} (${sent.length})</h3>${sent.length ? sent.map(s => shotCard(s,true)).join('') : '<div class=\"small\">' + t('nothingSent') + '</div>'}</div>
+  <div class="card"><h3>${t('episodeProgress')}</h3>${epProgress || '<div class=\"small\">' + t('noEpisodesYet') + '</div>'}</div>`;
 }
 
 /* ---------------- Script breakdown ---------------- */
 let scriptPreview = [];
 function breakdown(){
-  const text = $('#sc-text').value || '';
+  const scEl = $('#sc-text'); const text = scEl ? scEl.value : '';
   const lines = text.split('\n').map(x => x.trim()).filter(Boolean);
   let location = '';
   scriptPreview = lines.map((line, i) => {
@@ -433,78 +457,81 @@ function breakdown(){
   render();
 }
 async function addPreview(){
-  const ep = $('#sc-ep').value;
-  for(const s of scriptPreview){ await Store.mutate(token, 'save_shot', {episode_id: ep, description: s.description, shot_type: s.shot_type, tool: s.tool}); }
-  scriptPreview = []; tab = 'board'; await refresh();
+  const epEl = $('#sc-ep'); const ep = epEl ? epEl.value : '';
+  if(!ep){ showError(new Error('not_found')); return; }
+  try{
+    for(const s of scriptPreview){ await Store.mutate(token, 'save_shot', {episode_id: ep, description: s.description, shot_type: s.shot_type, tool: s.tool}); }
+    scriptPreview = []; tab = 'board'; await refresh();
+  }catch(e){ showError(e); }
 }
 function vScript(){
-  return `<div class="card"><h3>تفكيك سكريبت</h3>
-  <label>الحلقة</label><select id="sc-ep">${(D.episodes||[]).map(e => `<option value="${e.id}">${esc(e.code)} — ${esc(e.title)}</option>`).join('')}</select>
-  <label>السكريبت (سطر لكل شوت — INT./EXT. للمكان، NAME: للحوار، close للقطة قريبة)</label>
+  return `<div class="card"><h3>${t('scriptBreakdown')}</h3>
+  <label>${t('episode')}</label><select id="sc-ep">${(D.episodes||[]).map(e => `<option value="${e.id}">${esc(e.code)} — ${esc(e.title)}</option>`).join('')}</select>
+  <label>${t('scriptLabel')}</label>
   <textarea id="sc-text" rows="8" placeholder="INT. CAFE - DAY&#10;LAYLA: We launch tomorrow.&#10;Close on the phone screen"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="breakdown()">Break down</button></div>
-  ${scriptPreview.length ? `<h3>معاينة (${scriptPreview.length})</h3>${scriptPreview.map((s,i) => `<div class="shot"><span class="chip">${i+1}</span> <span class="chip">${esc(s.shot_type)}</span> <span class="chip">${esc(s.tool)}</span><div class="desc">${esc(s.description)}</div></div>`).join('')}
-  <div class="row"><button class="btn" onclick="addPreview()">Add to board</button><button class="btn ghost" onclick="scriptPreview=[];render()">إلغاء</button></div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="breakdown()">${t('breakDown')}</button></div>
+  ${scriptPreview.length ? `<h3>${t('preview')} (${scriptPreview.length})</h3>${scriptPreview.map((s,i) => `<div class="shot"><span class="chip">${i+1}</span> <span class="chip">${esc(s.shot_type)}</span> <span class="chip">${esc(s.tool)}</span><div class="desc">${esc(s.description)}</div></div>`).join('')}
+  <div class="row"><button class="btn" onclick="addPreview()">${t('addToBoard')}</button><button class="btn ghost" onclick="scriptPreview=[];render()">${t('cancel')}</button></div>` : ''}
   </div>`;
 }
 /* ---------------- Tasks / Bible / Prompts / Requests ---------------- */
 function vTasks(){
-  return `<div class="card"><h3>المهام</h3>
-  ${(D.tasks||[]).map(tk => `<div class="shot"><div class="desc">${esc(tk.title)}</div><div class="small">${esc(profileName(tk.assignee_id))} · ${esc(tk.status)} ${tk.due_date?'· '+esc(tk.due_date)+' · '+daysLeft(tk.due_date):''}</div>
-  <div class="row" style="margin-top:6px"><select onchange="act('save_task',{id:'${tk.id}',status:this.value})">${['open','doing','done'].map(x=>`<option ${tk.status===x?'selected':''}>${x}</option>`).join('')}</select>
-  ${isLead()?`<button class="btn ghost" onclick="act('delete_task',{id:'${tk.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا مهام.</div>'}
-  ${isLead() ? `<h3>مهمة جديدة</h3><div class="form-grid"><div><label>${t('title')}</label><input id="tk-title"></div>
-  <div><label>المسند إليه</label><select id="tk-asg"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
-  <div><label>الموعد</label><input id="tk-due" type="date"></div></div>
+  return `<div class="card"><h3>${t('tasks')}</h3>
+  ${(D.tasks||[]).map(tk => `<div class="shot"><div class="desc">${esc(tk.title)}</div><div class="small">${esc(profileName(tk.assignee_id))} · ${esc(statusLabel(tk.status))} ${tk.due_date?'· '+esc(tk.due_date)+' · '+daysLeft(tk.due_date):''}</div>
+  <div class="row" style="margin-top:6px"><select onchange="act('save_task',{id:'${tk.id}',status:this.value})">${['open','doing','done'].map(x=>`<option ${tk.status===x?'selected':''}>${statusLabel(x)}</option>`).join('')}</select>
+  ${isLead()?`<button class="btn ghost" onclick="act('delete_task',{id:'${tk.id}'})">${t('delete')}</button>`:''}</div></div>`).join('') || '<div class=\"small\">' + t('noTasks') + '</div>'}
+  ${isLead() ? `<h3>${t('newTask')}</h3><div class="form-grid"><div><label>${t('title')}</label><input id="tk-title"></div>
+  <div><label>${t('assignee')}</label><select id="tk-asg"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+  <div><label>${t('dueDate')}</label><input id="tk-due" type="date"></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_task',{title:$('#tk-title').value,assignee_id:$('#tk-asg').value,due_date:$('#tk-due').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vBible(){
   const cats = ['Characters','Locations','Style guide'];
-  return `<div class="card"><h3>Continuity Bible</h3>
-  ${cats.map(c => `<h4>${c}</h4>${(D.continuity_items||[]).filter(i=>i.category===c).map(i=>`<div class="shot"><div class="desc">${esc(i.title)}</div><div>${esc(i.body)}</div>${isLead()?`<button class="btn ghost" onclick="act('delete_continuity',{id:'${i.id}'})">حذف</button>`:''}</div>`).join('') || '<div class="small">فارغ</div>'}`).join('')}
-  ${isLead() ? `<h3>إضافة</h3><div class="form-grid"><div><label>الفئة</label><select id="cb-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
-  <div><label>${t('title')}</label><input id="cb-title"></div></div><label>الوصف</label><textarea id="cb-body" rows="3"></textarea>
+  return `<div class="card"><h3>${t('bibleTitle')}</h3>
+  ${cats.map(c => `<h4>${c}</h4>${(D.continuity_items||[]).filter(i=>i.category===c).map(i=>`<div class="shot"><div class="desc">${esc(i.title)}</div><div>${esc(i.body)}</div>${isLead()?`<button class="btn ghost" onclick="act('delete_continuity',{id:'${i.id}'})">${t('delete')}</button>`:''}</div>`).join('') || '<div class="small">' + t('empty') + '</div>'}`).join('')}
+  ${isLead() ? `<h3>${t('add')}</h3><div class="form-grid"><div><label>${t('category')}</label><select id="cb-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div><label>${t('title')}</label><input id="cb-title"></div></div><label>${t('description')}</label><textarea id="cb-body" rows="3"></textarea>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_continuity',{category:$('#cb-cat').value,title:$('#cb-title').value,body:$('#cb-body').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vPrompts(){
-  return `<div class="card"><h3>مكتبة البرومبتات</h3>
+  return `<div class="card"><h3>${t('promptsTitle')}</h3>
   ${(D.prompts||[]).map(p => `<div class="shot"><div class="row"><span class="chip">${esc(p.shot_type)}</span><b>${esc(p.title)}</b></div><div>${esc(p.body)}</div>
-  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="copyText(${JSON.stringify(p.body)})">نسخ</button>${isLead()?`<button class="btn ghost" onclick="act('delete_prompt',{id:'${p.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا برومبتات.</div>'}
-  ${isLead() ? `<h3>إضافة</h3><div class="form-grid"><div><label>${t('title')}</label><input id="pr-title"></div><div><label>نوع الشوت</label><input id="pr-type"></div></div>
-  <label>البرومبت</label><textarea id="pr-body" rows="3"></textarea>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="copyPrompt('${p.id}')">${t('copy')}</button>${isLead()?`<button class="btn ghost" onclick="act('delete_prompt',{id:'${p.id}'})">${t('delete')}</button>`:''}</div></div>`).join('') || '<div class=\"small\">' + t('noPrompts') + '</div>'}
+  ${isLead() ? `<h3>${t('add')}</h3><div class="form-grid"><div><label>${t('title')}</label><input id="pr-title"></div><div><label>${t('shotType')}</label><input id="pr-type"></div></div>
+  <label>${t('promptLabel')}</label><textarea id="pr-body" rows="3"></textarea>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_prompt',{title:$('#pr-title').value,shot_type:$('#pr-type').value,body:$('#pr-body').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vRequests(){
-  return `<div class="card"><h3>طلبات جانبية (تصميم / عروض)</h3>
+  return `<div class="card"><h3>${t('requestsTitle')}</h3>
   ${(D.side_requests||[]).map(r => `<div class="shot"><div class="desc">${esc(r.title)}</div><div class="small">${esc(r.kind)} · ${esc(r.status)}</div>
-  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="act('save_request',{id:'${r.id}',status:'${r.status==='done'?'open':'done'}'})">${r.status==='done'?'إعادة فتح':'تم'}</button>${isLead()?`<button class="btn ghost" onclick="act('delete_request',{id:'${r.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا طلبات.</div>'}
-  ${!me() || me().role !== 'employee' ? `<h3>طلب جديد</h3><div class="form-grid"><div><label>${t('title')}</label><input id="rq-title"></div><div><label>النوع</label><select id="rq-kind"><option>Design</option><option>Deck</option></select></div></div>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="act('save_request',{id:'${r.id}',status:'${r.status==='done'?'open':'done'}'})">${r.status==='done'?t('reopen'):t('done')}</button>${isLead()?`<button class="btn ghost" onclick="act('delete_request',{id:'${r.id}'})">${t('delete')}</button>`:''}</div></div>`).join('') || '<div class=\"small\">' + t('noRequests') + '</div>'}
+  ${!me() || me().role !== 'employee' ? `<h3>${t('newRequest')}</h3><div class="form-grid"><div><label>${t('title')}</label><input id="rq-title"></div><div><label>${t('type')}</label><select id="rq-kind"><option>Design</option><option>Deck</option></select></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_request',{title:$('#rq-title').value,kind:$('#rq-kind').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 /* ---------------- Credits ---------------- */
 function vCredits(){
   const {perEp, perTool, perEmp} = creditTotals();
-  return `<div class="card"><h3>الكريديت لكل حلقة</h3>
+  return `<div class="card"><h3>${t('creditsPerEpisode')}</h3>
   ${(D.episodes||[]).map(e => { const u = perEp[e.id]||0; const pct = e.credit_budget?Math.round(u/e.credit_budget*100):0; const cls = pct>=100?'over':pct>=80?'warn':'';
-    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span>${u} / ${e.credit_budget||0} ${pct>=100?'<span class="chip over">' + t('overBudget') + '</span>':pct>=80?'<span class="chip warn">' + t('warning80') + '</span>':''}</span></div><div class="bar"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div></div>`; }).join('') || '<div class="small">لا حلقات.</div>'}
+    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span>${u} / ${e.credit_budget||0} ${pct>=100?'<span class="chip over">' + t('overBudget') + '</span>':pct>=80?'<span class="chip warn">' + t('warning80') + '</span>':''}</span></div><div class="bar"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div></div>`; }).join('') || '<div class=\"small\">' + t('noEpisodes') + '</div>'}
   </div>
-  <div class="grid"><div class="card"><h3>لكل أداة</h3>${Object.entries(perTool).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div>`).join('') || '<div class="small">لا استهلاك.</div>'}</div>
-  <div class="card"><h3>لكل موظف (من كريديت الشوتات)</h3>${Object.entries(perEmp).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(profileName(k))}</span><b>${v}</b></div>`).join('') || '<div class="small">لا استهلاك.</div>'}</div></div>
-  <div class="card"><h3>الحلقات والميزانيات ومجلد Drive</h3>
-  ${(D.episodes||[]).map(e => `<div class="shot"><div class="desc">${esc(e.code)} — ${esc(e.title)}</div><div class="small">ميزانية: ${e.credit_budget||0} · موعد: ${esc(e.deadline||'—')} · Drive: ${e.drive_folder?esc(e.drive_folder):'غير مضبوط'}</div>
-  ${isLead() ? `<div class="form-grid"><div><label>الميزانية</label><input id="ep-b-${e.id}" type="number" value="${e.credit_budget||0}"></div><div><label>مجلد Drive (رابط/معرف)</label><input id="ep-d-${e.id}" value="${esc(e.drive_folder||'')}"></div><div><label>الموعد</label><input id="ep-dl-${e.id}" type="date" value="${esc(e.deadline||'')}"></div></div>
-  <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('save_episode',{id:'${e.id}',code:${JSON.stringify(e.code)},title:${JSON.stringify(e.title)},credit_budget:$('#ep-b-${e.id}').value,drive_folder:$('#ep-d-${e.id}').value,deadline:$('#ep-dl-${e.id}').value})">حفظ</button><button class="btn ghost" onclick="act('delete_episode',{id:'${e.id}'})">حذف</button></div>` : ''}</div>`).join('')}
-  ${isLead() ? `<h3>حلقة جديدة</h3><div class="form-grid"><div><label>الكود</label><input id="ep-code" placeholder="E3"></div><div><label>${t('title')}</label><input id="ep-title"></div><div><label>الميزانية</label><input id="ep-budget" type="number" value="1000"></div><div><label>الموعد</label><input id="ep-deadline" type="date"></div><div><label>مجلد Drive</label><input id="ep-drive"></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_episode',{code:$('#ep-code').value,title:$('#ep-title').value,credit_budget:$('#ep-budget').value,deadline:$('#ep-deadline').value,drive_folder:$('#ep-drive').value})">إضافة حلقة</button></div>` : ''}
+  <div class="grid"><div class="card"><h3>${t('perTool')}</h3>${Object.entries(perTool).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div>`).join('') || '<div class=\"small\">' + t('noConsumption') + '</div>'}</div>
+  <div class="card"><h3>${t('perEmployee')}</h3>${Object.entries(perEmp).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(profileName(k))}</span><b>${v}</b></div>`).join('') || '<div class=\"small\">' + t('noConsumption') + '</div>'}</div></div>
+  <div class="card"><h3>${t('episodesBudgetsDrive')}</h3>
+  ${(D.episodes||[]).map(e => `<div class="shot"><div class="desc">${esc(e.code)} — ${esc(e.title)}</div><div class="small">${t('budget')}: ${e.credit_budget||0} · ${t('due')}: ${esc(e.deadline||'—')} · Drive: ${e.drive_folder?esc(e.drive_folder):t('notSet')}}</div>
+  ${isLead() ? `<div class="form-grid"><div><label>${t('budget')}</label><input id="ep-b-${e.id}" type="number" value="${e.credit_budget||0}"></div><div><label>${t('driveFolder')}</label><input id="ep-d-${e.id}" value="${esc(e.drive_folder||'')}"></div><div><label>${t('dueDate')}</label><input id="ep-dl-${e.id}" type="date" value="${esc(e.deadline||'')}"></div></div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveEpisode('${e.id}')">${t('save')}</button><button class="btn ghost" onclick="act('delete_episode',{id:'${e.id}'})">${t('delete')}</button></div>` : ''}</div>`).join('')}
+  ${isLead() ? `<h3>${t('newEpisode')}</h3><div class="form-grid"><div><label>${t('codeLabel')}</label><input id="ep-code" placeholder="E3"></div><div><label>${t('title')}</label><input id="ep-title"></div><div><label>${t('budget')}</label><input id="ep-budget" type="number" value="1000"></div><div><label>${t('dueDate')}</label><input id="ep-deadline" type="date"></div><div><label>${t('driveFolderShort')}</label><input id="ep-drive"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_episode',{code:$('#ep-code').value,title:$('#ep-title').value,credit_budget:$('#ep-budget').value,deadline:$('#ep-deadline').value,drive_folder:$('#ep-drive').value})">${t('addEpisode')}</button></div>` : ''}
   </div>
-  <div class="card"><h3>سجل الاستهلاك اليومي</h3>
-  ${(D.credit_logs||[]).map(c => `<div class="row" style="justify-content:space-between"><span>${esc(c.log_date)} · ${esc(c.tool)} · ${esc(episodeCode(c.episode_id))} · ${esc(c.note||'')}</span><span><b>${c.credits}</b> ${isLead()?`<button class="btn ghost" onclick="act('delete_credit_log',{id:'${c.id}'})">حذف</button>`:''}</span></div>`).join('') || '<div class="small">لا سجلات.</div>'}
-  ${isLead() ? `<div class="form-grid"><div><label>التاريخ</label><input id="cl-date" type="date"></div><div><label>الحلقة</label><select id="cl-ep">${(D.episodes||[]).map(e=>`<option value="${e.id}">${esc(e.code)}</option>`).join('')}</select></div><div><label>الأداة</label><select id="cl-tool">${TOOLS.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>الكريديت</label><input id="cl-cr" type="number"></div><div><label>ملاحظة</label><input id="cl-note"></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_credit_log',{log_date:$('#cl-date').value,episode_id:$('#cl-ep').value,tool:$('#cl-tool').value,credits:$('#cl-cr').value,note:$('#cl-note').value})">تسجيل</button></div>` : ''}
+  <div class="card"><h3>${t('dailyLog')}</h3>
+  ${(D.credit_logs||[]).map(c => `<div class="row" style="justify-content:space-between"><span>${esc(c.log_date)} · ${esc(c.tool)} · ${esc(episodeCode(c.episode_id))} · ${esc(c.note||'')}</span><span><b>${c.credits}</b> ${isLead()?`<button class="btn ghost" onclick="act('delete_credit_log',{id:'${c.id}'})">${t('delete')}</button>`:''}</span></div>`).join('') || '<div class=\"small\">' + t('noLogs') + '</div>'}
+  ${isLead() ? `<div class="form-grid"><div><label>${t('date')}</label><input id="cl-date" type="date"></div><div><label>${t('episode')}</label><select id="cl-ep">${(D.episodes||[]).map(e=>`<option value="${e.id}">${esc(e.code)}</option>`).join('')}</select></div><div><label>${t('tool')}</label><select id="cl-tool">${TOOLS.map(x=>`<option>${statusLabel(x)}</option>`).join('')}</select></div><div><label>${t('creditsLabel')}</label><input id="cl-cr" type="number"></div><div><label>${t('note')}</label><input id="cl-note"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_credit_log',{log_date:$('#cl-date').value,episode_id:$('#cl-ep').value,tool:$('#cl-tool').value,credits:$('#cl-cr').value,note:$('#cl-note').value})">${t('record')}</button></div>` : ''}
   </div>`;
 }
 /* ---------------- Meetings ---------------- */
@@ -533,7 +560,7 @@ const LK_LANGS = [
 ];
 const LK = {
   roomName: localStorage.getItem('aplc_livekit_room') || 'skyblue-ai-production',
-  room:null, connected:false, connecting:false, mic:true, cam:true, screen:false,
+  room:null, connected:false, connecting:false, mic:true, cam:true, screen:false, participantsDirty:true,
   source: localStorage.getItem('aplc_lk_source') || 'ar',
   target: localStorage.getItem('aplc_lk_target') || 'tl',
   speak:true, listening:false, wantListening:false, rec:null, recLang:'', interim:'', status:'', voiceName:'', log:[]
@@ -568,7 +595,9 @@ function lkConfigured(){
 async function lkFetchToken(){
   const room = LK.roomName, identity = lkIdentity(), name = (me() && me().name) || 'AI Production';
   if(CFG.LIVEKIT_TEST_TOKEN) return {token:CFG.LIVEKIT_TEST_TOKEN, url:CFG.LIVEKIT_URL};
-  const r = await fetch(CFG.LIVEKIT_TOKEN_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({room, identity, name})});
+  const headers = {'Content-Type':'application/json'};
+  if(CFG.supabaseAnonKey){ headers['apikey'] = CFG.supabaseAnonKey; headers['Authorization'] = 'Bearer ' + CFG.supabaseAnonKey; }
+  const r = await fetch(CFG.LIVEKIT_TOKEN_ENDPOINT, {method:'POST', headers, body:JSON.stringify({room, identity, name})});
   if(!r.ok) throw new Error(t('lkTokenFail') + ' HTTP ' + r.status);
   const d = await r.json();
   if(!d.token) throw new Error(t('lkTokenFail'));
@@ -580,12 +609,12 @@ function lkEvent(name){
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
 function lkAttachEvents(room){
-  room.on(lkEvent('TrackSubscribed'), () => lkRenderParticipants());
-  room.on(lkEvent('TrackUnsubscribed'), track => { try{ track.detach().forEach(el => el.remove()); }catch(e){} lkRenderParticipants(); });
-  room.on(lkEvent('ParticipantConnected'), () => lkRenderParticipants());
-  room.on(lkEvent('ParticipantDisconnected'), () => lkRenderParticipants());
+  room.on(lkEvent('TrackSubscribed'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
+  room.on(lkEvent('TrackUnsubscribed'), track => { try{ track.detach().forEach(el => el.remove()); }catch(e){} LK.participantsDirty = true; lkRenderParticipants(); });
+  room.on(lkEvent('ParticipantConnected'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
+  room.on(lkEvent('ParticipantDisconnected'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
   room.on(lkEvent('DataReceived'), (payload, participant) => lkReceiveData(payload, participant));
-  room.on(lkEvent('Disconnected'), () => { LK.connected = false; LK.connecting = false; LK.screen = false; lkStopListening(); LK.status = t('lkDisconnected'); lkRender(); });
+  room.on(lkEvent('Disconnected'), () => { LK.connected = false; LK.connecting = false; LK.screen = false; LK.participantsDirty = true; lkStopListening(); LK.status = t('lkDisconnected'); lkRender(); });
   room.on(lkEvent('ConnectionStateChanged'), state => { if(state) LK.status = String(state); lkRender(); });
 }
 async function lkConnect(){
@@ -606,9 +635,10 @@ async function lkConnect(){
     LK.connected = true; LK.connecting = false;
     await room.localParticipant.setCameraEnabled(true);
     await room.localParticipant.setMicrophoneEnabled(true);
-    LK.cam = true; LK.mic = true; LK.screen = false; LK.status = t('lkConnected');
+    LK.cam = true; LK.mic = true; LK.screen = false; LK.participantsDirty = true; LK.status = t('lkConnected');
   }catch(e){
-    LK.connected = false; LK.connecting = false; LK.room = null;
+    if(LK.room){ try{ await LK.room.disconnect(); }catch(e2){} }
+    LK.connected = false; LK.connecting = false; LK.room = null; LK.participantsDirty = true;
     LK.status = t('lkConnectFail') + ': ' + (e.message || e);
   }
   lkRender();
@@ -616,7 +646,7 @@ async function lkConnect(){
 async function lkDisconnect(update){
   lkStopListening();
   if(LK.room){ try{ await LK.room.disconnect(); }catch(e){} }
-  LK.room = null; LK.connected = false; LK.connecting = false; LK.screen = false;
+  LK.room = null; LK.connected = false; LK.connecting = false; LK.screen = false; LK.participantsDirty = true;
   if(update !== false){ LK.status = t('lkDisconnected'); lkRender(); }
 }
 async function lkToggleMic(){
@@ -654,6 +684,8 @@ function lkTracksOfKind(participant, kind){
 }
 function lkRenderParticipants(){
   const grid = $('#lk-grid'); if(!grid) return;
+  if(!LK.participantsDirty && grid.children.length) return;
+  LK.participantsDirty = false;
   const list = lkParticipantList();
   if(!list.length){ grid.innerHTML = '<div class="lk-empty">' + esc(t('lkNoParticipants')) + '</div>'; return; }
   grid.innerHTML = list.map((x,i) => `<div class="lk-tile"><video id="lk-video-${i}" autoplay playsinline ${x.local ? 'muted' : ''}></video><div class="lk-name">${esc(x.p.name || x.p.identity || '')}${x.local ? ' (' + esc(t('lkYou')) + ')' : ''}</div><div class="lk-audio" id="lk-audio-${i}"></div></div>`).join('');
@@ -830,7 +862,7 @@ function lkRender(){
   if(voice) voice.innerHTML = lkVoiceOptions();
   lkRenderParticipants();
 }
-function lkAfterRender(){ lkRender(); }
+function lkAfterRender(){ LK.participantsDirty = true; lkRender(); }
 function lkLangOptions(selected){
   return LK_LANGS.map(l => `<option value="${l.code}" ${selected === l.code ? 'selected' : ''}>${esc(lkLabel(l.code))}</option>`).join('');
 }
@@ -900,43 +932,43 @@ function reportText(kind){
   const count = st => shots.filter(s => s.stage === st).length;
   const soon = (D.episodes||[]).filter(e => e.deadline && Math.ceil((new Date(e.deadline)-new Date())/864e5) <= 3 && Math.ceil((new Date(e.deadline)-new Date())/864e5) >= 0);
   const risks = [];
-  shots.filter(s => s.stage === 'revisions').forEach(s => risks.push('تعديلات مفتوحة: ' + s.description));
-  (D.episodes||[]).forEach(e => { const u = perEp[e.id]||0; if(e.credit_budget && u/e.credit_budget >= .8) risks.push(`كريديت ${e.code} عند ${Math.round(u/e.credit_budget*100)}%`); });
+  shots.filter(s => s.stage === 'revisions').forEach(s => risks.push(t('openRevisions') + ': ' + s.description));
+  (D.episodes||[]).forEach(e => { const u = perEp[e.id]||0; if(e.credit_budget && u/e.credit_budget >= .8) risks.push(t('creditsAt').replace('{code}', e.code).replace('{pct}', Math.round(u/e.credit_budget*100))); });
   const lines = [
     kind === 'daily' ? 'Daily update — AI Production' : 'Weekly status — AI Production',
     `Shots: ${shots.length} total · ${count('approved')} approved · ${count('sent_dubai')} with Dubai · ${count('lead_review')} in lead review · ${count('revisions')} in revisions`,
     'Credits: ' + (D.episodes||[]).map(e => `${e.code} ${perEp[e.id]||0}/${e.credit_budget||0}`).join(' · '),
-    'Deadlines (3 days): ' + (soon.length ? soon.map(e => `${e.code} ${e.deadline}`).join(', ') : 'none'),
-    'Risks: ' + (risks.length ? risks.join(' | ') : 'none')
+    'Deadlines (3 days): ' + (soon.length ? soon.map(e => `${e.code} ${e.deadline}`).join(', ') : t('noneWord')),
+    'Risks: ' + (risks.length ? risks.join(' | ') : t('noneWord'))
   ];
   return lines.join('\n');
 }
 function copyText(txt){
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert('تم النسخ')).catch(()=>fallbackCopy(txt));
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert(t('copied'))).catch(()=>fallbackCopy(txt));
   else fallbackCopy(txt);
 }
-function fallbackCopy(txt){ const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); alert('تم النسخ'); }catch(e){ alert('انسخ يدويًا من النص'); } ta.remove(); }
+function fallbackCopy(txt){ const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); alert(t('copied')); }catch(e){ alert(t('copyManual')); } ta.remove(); }
 function vReports(){
-  return `<div class="card"><h3>تحديث يومي</h3><pre class="report">${esc(reportText('daily'))}</pre><button class="btn" onclick="copyText(reportText('daily'))">نسخ</button></div>
-  <div class="card"><h3>حالة أسبوعية</h3><pre class="report">${esc(reportText('weekly'))}</pre><button class="btn" onclick="copyText(reportText('weekly'))">نسخ</button></div>`;
+  return `<div class="card"><h3>${t('dailyUpdate')}</h3><pre class="report">${esc(reportText('daily'))}</pre><button class="btn" onclick="copyText(reportText('daily'))">${t('copy')}</button></div>
+  <div class="card"><h3>${t('weeklyStatus')}</h3><pre class="report">${esc(reportText('weekly'))}</pre><button class="btn" onclick="copyText(reportText('weekly'))">${t('copy')}</button></div>`;
 }
 /* ---------------- Employees (Lead only) ---------------- */
 function vEmployees(){
-  if(!isLead()) return '<div class="card">لليد فقط.</div>';
-  return `<div class="card"><h3>الموظفون والصلاحيات</h3>
-  <p class="small">أنت وحدك تنشئ الحسابات بالاسم والوظيفة والكود. الموظف يدخل باسمه كما سجلته + كوده فقط. الإيقاف أو تغيير الكود يقتل الجلسات القديمة فورًا.</p>
-  ${(D.profiles||[]).map(p => `<div class="shot"><div class="desc">${esc(p.name)} <span class="chip">${esc(p.role)}</span> ${p.active?'<span class="chip ok">نشط</span>':'<span class="chip over">موقوف</span>'}</div>
+  if(!isLead()) return '<div class=\"card\">' + t('leadOnly') + '</div>';
+  return `<div class="card"><h3>${t('employeesPermissions')}</h3>
+  <p class="small">${t('employeesHint')}</p>
+  ${(D.profiles||[]).map(p => `<div class="shot"><div class="desc">${esc(p.name)} <span class="chip">${esc(roleLabel(p.role))}</span> ${p.active?'<span class="chip ok">' + t('active') + '</span>':'<span class="chip over">' + t('suspended') + '</span>'}</div>
   <div class="small">${esc(p.job_title||'')}</div>
-  ${p.id !== me().id ? `<div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('update_employee',{id:'${p.id}',active:${p.active?'false':'true'}})">${p.active?'إيقاف':'تفعيل'}</button>
-  <input id="nc-${p.id}" placeholder="كود جديد" style="max-width:160px"><button class="btn ghost" onclick="act('update_employee',{id:'${p.id}',code:$('#nc-${p.id}').value})">تعيين كود</button>
-  <button class="btn ghost" onclick="act('delete_employee',{id:'${p.id}'})">حذف</button></div>` : '<div class="small">حسابك (الليد) — لا يمكن إيقافه.</div>'}
+  ${p.id !== me().id ? `<div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('update_employee',{id:'${p.id}',active:${p.active?'false':'true'}})">${p.active?t('suspend'):t('activate')}</button>
+  <input id="nc-${p.id}" placeholder="${t('newCode')}" style="max-width:160px"><button class="btn ghost" onclick="act('update_employee',{id:'${p.id}',code:$('#nc-${p.id}').value})">${t('setCode')}</button>
+  <button class="btn ghost" onclick="act('delete_employee',{id:'${p.id}'})">${t('delete')}</button></div>` : '<div class=\"small\">' + t('ownLeadAccount') + '</div>'}
   </div>`).join('')}
-  <h3>موظف جديد</h3><div class="form-grid">
-  <div><label>الاسم</label><input id="em-name"></div>
-  <div><label>الوظيفة</label><input id="em-job" placeholder="AI Video Specialist"></div>
-  <div><label>الدور</label><select id="em-role"><option value="employee">Employee</option><option value="creative">Head of Creative</option></select></div>
-  <div><label>الكود</label><input id="em-code"></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('create_employee',{name:$('#em-name').value,job_title:$('#em-job').value,role:$('#em-role').value,code:$('#em-code').value})">إنشاء حساب</button></div>
+  <h3>${t('newEmployee')}</h3><div class="form-grid">
+  <div><label>${t('name')}</label><input id="em-name"></div>
+  <div><label>${t('jobTitle')}</label><input id="em-job" placeholder="AI Video Specialist"></div>
+  <div><label>${t('role')}</label><select id="em-role"><option value="employee">Employee</option><option value="creative">Head of Creative</option></select></div>
+  <div><label>${t('codeLabel')}</label><input id="em-code"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('create_employee',{name:$('#em-name').value,job_title:$('#em-job').value,role:$('#em-role').value,code:$('#em-code').value})">${t('createAccount')}</button></div>
   </div>`;
 }
 boot();
