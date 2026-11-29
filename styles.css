@@ -87,3 +87,13 @@ html[data-theme="dark"] .notice{background:#0c2d4d;color:#bae6fd}
 .checks input{width:auto}
 pre.report{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px}
 .vt-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;min-height:44px;font-size:15px;line-height:1.6}
+.mr-card h3{margin-top:16px}
+.mr-video-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mr-video-head h3{margin:0}
+.mr-frame{width:100%;aspect-ratio:16/9;min-height:320px;border:1px solid var(--border);border-radius:14px;background:#071a3d;margin-top:10px}
+.mr-video-placeholder{border:1px dashed var(--border);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);background:var(--bg);margin-top:10px}
+.mr-log{max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:10px}
+.mr-entry{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px}
+.mr-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:6px}
+.mr-original{font-size:15px;line-height:1.6}
+.mr-translated{font-size:16px;line-height:1.6;font-weight:700;margin-top:4px}

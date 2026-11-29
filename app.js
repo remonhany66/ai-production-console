@@ -528,134 +528,271 @@ function overlapCells(){
   }
   return cells.sort((a,b) => a.c - b.c);
 }
-/* ---------------- Voice translation (free-test layer) ---------------- */
-const VT = {dir:'ar-en', listening:false, speak:true, rec:null, transcript:'', interim:'', translated:'', status:'', voiceName:''};
-const VT_GLOSSARY = {
-  'مرحبا':'Hello','صباح الخير':'Good morning','مساء الخير':'Good evening','شكرا':'Thank you','شكرا لك':'Thank you',
-  'نحتاج مراجعة الشوت':'We need to review the shot','الشوت جاهز':'The shot is ready','الشوت معتمد':'The shot is approved',
-  'نحتاج تعديلات':'We need revisions','أرسل إلى دبي':'Send it to Dubai','ما هو الموعد النهائي':'What is the deadline',
-  'الموعد النهائي اليوم':'The deadline is today','الموعد النهائي غدا':'The deadline is tomorrow','كم استهلكنا من الكريديت':'How many credits did we use',
-  'تجاوزنا الميزانية':'We are over budget','الشخصية غير متسقة':'The character is not consistent','الإضاءة مختلفة':'The lighting is different',
-  'نحتاج لقطة قريبة':'We need a close-up shot','ابدأ التوليد':'Start generating','توقف':'Stop','انتظر من فضلك':'Please wait',
-  'هل تسمعني':'Can you hear me','أنا أسمعك':'I can hear you','لنبدأ الاجتماع':'Let us start the meeting','انتهى الاجتماع':'The meeting is over',
-  'hello':'مرحبا','good morning':'صباح الخير','good evening':'مساء الخير','thank you':'شكرا',
-  'we need to review the shot':'نحتاج مراجعة الشوت','the shot is ready':'الشوت جاهز','the shot is approved':'الشوت معتمد',
-  'we need revisions':'نحتاج تعديلات','send it to dubai':'أرسل إلى دبي','what is the deadline':'ما هو الموعد النهائي',
-  'the deadline is today':'الموعد النهائي اليوم','the deadline is tomorrow':'الموعد النهائي غدا','how many credits did we use':'كم استهلكنا من الكريديت',
-  'we are over budget':'تجاوزنا الميزانية','the character is not consistent':'الشخصية غير متسقة','the lighting is different':'الإضاءة مختلفة',
-  'we need a close-up shot':'نحتاج لقطة قريبة','start generating':'ابدأ التوليد','stop':'توقف','please wait':'انتظر من فضلك',
-  'can you hear me':'هل تسمعني','i can hear you':'أنا أسمعك','let us start the meeting':'لنبدأ الاجتماع','the meeting is over':'انتهى الاجتماع'
+/* ---------------- Live meeting room: Jitsi video + Arabic/Filipino voice translation ---------------- */
+const MR = {
+  room: localStorage.getItem('aplc_room') || 'skyblue-ai-production',
+  dir: 'ar-tl', joined:false, broadcastReady:false, listening:false, wantListening:false,
+  speak:true, rec:null, recLang:'', interim:'', status:'', voiceName:'', videoOpen:true,
+  client:null, channel:null, log:[]
 };
-function vtNorm(s){ return String(s||'').trim().toLowerCase().replace(/[.!?؟،,;:]+$/,'').replace(/\s+/g,' '); }
-function vtGlossary(text){
-  const n = vtNorm(text);
-  if(VT_GLOSSARY[n]) return VT_GLOSSARY[n];
-  const words = n.split(' ');
-  const out = words.map(w => VT_GLOSSARY[w] || w);
-  return out.join(' ') === n ? '' : out.join(' ');
+const MR_GLOSSARY_AR_TL = {
+  'مرحبا':'Kumusta','صباح الخير':'Magandang umaga','مساء الخير':'Magandang gabi','شكرا':'Salamat','شكرا لك':'Salamat sa iyo','شكرا جزيلا':'Maraming salamat',
+  'هل تسمعني':'Naririnig mo ba ako?','أنا أسمعك':'Naririnig kita','لنبدأ الاجتماع':'Simulan na natin ang meeting','انتهى الاجتماع':'Tapos na ang meeting',
+  'من فضلك كرر':'Pakiulit, please','تحدث ببطء من فضلك':'Magsalita nang dahan-dahan, please','أنا أفهم':'Naiintindihan ko','لا أفهم':'Hindi ko naiintindihan',
+  'نحتاج مراجعة الشوت':'Kailangan nating i-review ang shot','الشوت جاهز':'Handa na ang shot','الشوت معتمد':'Approved na ang shot',
+  'نحتاج تعديلات':'Kailangan ng revisions','أرسل إلى دبي':'Ipadala sa Dubai','ما هو الموعد النهائي':'Ano ang deadline?','الموعد النهائي اليوم':'Ngayon ang deadline','الموعد النهائي غدا':'Bukas ang deadline',
+  'كم استهلكنا من الكريديت':'Ilang credits ang nagamit natin?','تجاوزنا الميزانية':'Lumampas tayo sa budget','الشخصية غير متسقة':'Hindi consistent ang character',
+  'الإضاءة مختلفة':'Iba ang lighting','نحتاج لقطة قريبة':'Kailangan natin ng close-up shot','ابدأ التوليد':'Simulan ang generation','توقف':'Huminto','انتظر من فضلك':'Maghintay, please',
+  'تحقق من الاستمرارية':'I-check ang continuity','ارفع الملف':'I-upload ang file','أرسل الرابط':'Ipadala ang link','هذا عاجل':'Urgent ito','أحتاج مساعدة':'Kailangan ko ng tulong',
+  'زاوية الكاميرا':'Camera angle','مشهد الحوار':'Dialogue scene','الخلفية':'Background','الألوان':'Mga kulay','الصوت':'Audio','الترجمة النصية':'Subtitles','عمل جيد':'Magandang trabaho',
+  'اليوم':'ngayon','غدا':'bukas','جاهز':'handa','معتمد':'approved','تعديلات':'revisions','مراجعة':'review','شوت':'shot','لقطة':'shot','كريديت':'credits','ميزانية':'budget'
+};
+const MR_GLOSSARY_TL_AR = {
+  'kumusta':'مرحبا','magandang umaga':'صباح الخير','magandang gabi':'مساء الخير','salamat':'شكرا','salamat sa iyo':'شكرا لك','maraming salamat':'شكرا جزيلا',
+  'naririnig mo ba ako':'هل تسمعني؟','naririnig kita':'أنا أسمعك','simulan na natin ang meeting':'لنبدأ الاجتماع','tapos na ang meeting':'انتهى الاجتماع',
+  'pakiulit':'من فضلك كرر','magsalita nang dahan-dahan':'تحدث ببطء من فضلك','naiintindihan ko':'أنا أفهم','hindi ko naiintindihan':'لا أفهم',
+  'kailangan nating i-review ang shot':'نحتاج مراجعة الشوت','handa na ang shot':'الشوت جاهز','approved na ang shot':'الشوت معتمد',
+  'kailangan ng revisions':'نحتاج تعديلات','ipadala sa dubai':'أرسل إلى دبي','ano ang deadline':'ما هو الموعد النهائي؟','ngayon ang deadline':'الموعد النهائي اليوم','bukas ang deadline':'الموعد النهائي غدا',
+  'ilang credits ang nagamit natin':'كم استهلكنا من الكريديت؟','lumampas tayo sa budget':'تجاوزنا الميزانية','hindi consistent ang character':'الشخصية غير متسقة',
+  'iba ang lighting':'الإضاءة مختلفة','kailangan natin ng close-up shot':'نحتاج لقطة قريبة','simulan ang generation':'ابدأ التوليد','huminto':'توقف','maghintay':'انتظر من فضلك',
+  'i-check ang continuity':'تحقق من الاستمرارية','i-upload ang file':'ارفع الملف','ipadala ang link':'أرسل الرابط','urgent ito':'هذا عاجل','kailangan ko ng tulong':'أحتاج مساعدة',
+  'camera angle':'زاوية الكاميرا','dialogue scene':'مشهد الحوار','background':'الخلفية','mga kulay':'الألوان','audio':'الصوت','subtitles':'الترجمة النصية','magandang trabaho':'عمل جيد',
+  'ngayon':'اليوم','bukas':'غدا','handa':'جاهز','approved':'معتمد','revisions':'تعديلات','review':'مراجعة','shot':'شوت','credits':'كريديت','budget':'ميزانية'
+};
+function mrRoomName(v){ return String(v || '').trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-_]/g,'').slice(0,64) || 'skyblue-ai-production'; }
+function mrSource(){ return MR.dir === 'ar-tl' ? 'ar' : 'tl'; }
+function mrTarget(){ return MR.dir === 'ar-tl' ? 'tl' : 'ar'; }
+function mrNorm(s){ return String(s || '').trim().toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[.!?؟،,;:]+$/,'').replace(/\s+/g,' '); }
+function mrGlossary(text, source){
+  const map = source === 'ar' ? MR_GLOSSARY_AR_TL : MR_GLOSSARY_TL_AR;
+  const n = mrNorm(text);
+  if(map[n]) return map[n];
+  let out = ' ' + n + ' '; let changed = false;
+  Object.keys(map).sort((a,b)=>b.length-a.length).forEach(k => {
+    const needle = ' ' + mrNorm(k) + ' ';
+    if(out.includes(needle)){ out = out.split(needle).join(' ' + map[k] + ' '); changed = true; }
+  });
+  out = out.trim().replace(/\s+/g,' ');
+  return changed && mrNorm(out) !== n ? out : '';
 }
-async function vtTranslate(text){
-  const source = VT.dir === 'ar-en' ? 'ar' : 'en';
-  const target = VT.dir === 'ar-en' ? 'en' : 'ar';
+async function mrTranslate(text, source, target){
+  const clean = String(text || '').trim(); if(!clean) return {text:'', provider:''};
+  try{
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=' + encodeURIComponent(source + '|' + target);
+    const r = await fetch(url);
+    if(r.ok){
+      const d = await r.json();
+      const out = String((d.responseData && d.responseData.translatedText) || '').trim();
+      const bad = /MYMEMORY WARNING|INVALID|QUERY LENGTH LIMIT|NO QUERY SPECIFIED/i.test(out);
+      if(out && !bad && mrNorm(out) !== mrNorm(clean)) return {text:out, provider:'MyMemory'};
+    }
+  }catch(e){}
   const cfg = window.APP_CONFIG || {};
   if(cfg.TRANSLATE_ENDPOINT){
     try{
       const headers = {'Content-Type':'application/json'};
       if(cfg.TRANSLATE_API_KEY) headers['Authorization'] = 'Bearer ' + cfg.TRANSLATE_API_KEY;
-      const r = await fetch(cfg.TRANSLATE_ENDPOINT, {method:'POST', headers, body: JSON.stringify({text, source, target})});
-      if(!r.ok) throw new Error('translate_http_' + r.status);
-      const d = await r.json();
-      const out = d.translatedText || d.translation || d.text || '';
-      if(out) return out;
-    }catch(e){ VT.status = 'فشلت نقطة الترجمة، استُخدم القاموس المحلي.'; }
+      const r = await fetch(cfg.TRANSLATE_ENDPOINT, {method:'POST', headers, body:JSON.stringify({text:clean, source, target})});
+      if(r.ok){
+        const d = await r.json();
+        const out = String(d.translatedText || d.translation || d.text || '').trim();
+        if(out) return {text:out, provider:'TRANSLATE_ENDPOINT'};
+      }
+    }catch(e){}
   }
-  const g = vtGlossary(text);
-  if(g) return g;
-  VT.status = 'العبارة غير موجودة في القاموس المحلي. الترجمة الكاملة تحتاج ضبط TRANSLATE_ENDPOINT في config.js.';
-  return '';
+  const g = mrGlossary(clean, source);
+  return g ? {text:g, provider:'قاموس اجتماعات محلي'} : {text:'', provider:''};
 }
-function vtVoices(){
-  if(!('speechSynthesis' in window)) return [];
-  const prefix = VT.dir === 'ar-en' ? 'en' : 'ar';
-  return speechSynthesis.getVoices().filter(v => (v.lang||'').toLowerCase().startsWith(prefix));
+function mrAllVoices(){ return ('speechSynthesis' in window) ? speechSynthesis.getVoices() : []; }
+function mrVoicesFor(target){
+  const prefixes = target === 'ar' ? ['ar'] : ['fil','tl'];
+  return mrAllVoices().filter(v => prefixes.some(p => (v.lang || '').toLowerCase().startsWith(p)));
 }
-function vtSpeak(text){
-  if(!VT.speak || !text) return;
-  if(!('speechSynthesis' in window)){ VT.status = 'النطق غير مدعوم في هذا المتصفح.'; vtRender(); return; }
+function mrHasFilipinoVoice(){ return mrVoicesFor('tl').length > 0; }
+function mrVoiceOptions(){
+  const vs = mrAllVoices().filter(v => /^(ar|fil|tl)/i.test(v.lang || ''));
+  return vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name===MR.voiceName?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">الصوت الافتراضي</option>';
+}
+function mrSpeak(text, target){
+  if(!MR.speak || !text) return;
+  if(!('speechSynthesis' in window)){ MR.status = 'النطق غير مدعوم في هذا المتصفح؛ الترجمة تظهر نصًا فقط.'; mrRender(); return; }
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = VT.dir === 'ar-en' ? 'en-US' : 'ar-EG';
-  const v = vtVoices().find(x => x.name === VT.voiceName) || vtVoices()[0];
-  if(v) u.voice = v;
+  const voices = mrVoicesFor(target);
+  const v = voices.find(x => x.name === MR.voiceName) || voices[0];
+  u.lang = target === 'ar' ? 'ar-EG' : 'fil-PH';
+  if(v){ u.voice = v; u.lang = v.lang; }
+  else if(target === 'tl'){ MR.status = 'لا يوجد صوت فلبيني على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق الفلبينية بدقة.'; }
   speechSynthesis.speak(u);
+  mrRender();
 }
-async function vtHandleFinal(text){
-  const clean = String(text||'').trim(); if(!clean) return;
-  VT.transcript = (VT.transcript ? VT.transcript + ' ' : '') + clean;
-  VT.interim = '';
-  const out = await vtTranslate(clean);
-  if(out){ VT.translated = (VT.translated ? VT.translated + ' ' : '') + out; vtSpeak(out); }
-  vtRender();
+function mrTime(iso){ try{ return new Date(iso).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }catch(e){ return ''; } }
+function mrLangLabel(code){ return code === 'ar' ? 'العربية' : 'الفلبينية'; }
+function mrLogHtml(){
+  return MR.log.slice(-80).map(e => `<div class="mr-entry"><div class="mr-meta"><b>${esc(e.sender)}</b><span>${esc(mrTime(e.at))}</span><span>${esc(mrLangLabel(e.source))} → ${esc(mrLangLabel(e.target))}</span>${e.provider?`<span>${esc(e.provider)}</span>`:''}</div><div class="mr-original">${esc(e.original)}</div><div class="mr-translated">${esc(e.translated)}</div></div>`).join('') || '<div class="small">لا مقاطع بعد. ادخل الغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.</div>';
 }
-function vtStart(){
+function mrAddEntry(entry){ MR.log.push(entry); if(MR.log.length > 120) MR.log = MR.log.slice(-120); mrRender(); }
+async function mrBroadcast(entry){
+  if(!MR.channel || !MR.joined) return false;
+  try{
+    const status = await MR.channel.send({type:'broadcast', event:'speech', payload:entry});
+    if(status !== 'ok'){ MR.status = 'تعذر إرسال الترجمة لبقية الغرفة: ' + status; mrRender(); return false; }
+    return true;
+  }catch(e){ MR.status = 'تعذر إرسال الترجمة لبقية الغرفة: ' + e.message; mrRender(); return false; }
+}
+function mrReceive(payload){
+  if(!payload || payload.room !== MR.room) return;
+  const mine = me() && payload.senderId === me().id;
+  if(mine) return;
+  const entry = {id:payload.id || uid(), room:payload.room, sender:payload.sender || 'مشارك', senderId:payload.senderId || '', original:payload.original || '', translated:payload.translated || '', source:payload.source || '', target:payload.target || '', provider:payload.provider || '', at:payload.at || new Date().toISOString()};
+  if(!entry.original && !entry.translated) return;
+  mrAddEntry(entry);
+  mrSpeak(entry.translated, entry.target);
+}
+function mrClient(){
+  if(MR.client) return MR.client;
+  if(!LIVE){ MR.status = 'وضع التجربة المحلي: الترجمة تعمل على هذا الجهاز فقط حتى تضبط Supabase في config.js.'; return null; }
+  if(!(window.supabase && window.supabase.createClient)){ MR.status = 'مكتبة Supabase Realtime لم تُحمّل؛ الترجمة تعمل محليًا فقط. تحقق من الاتصال أو حدّث الصفحة.'; return null; }
+  MR.client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+  return MR.client;
+}
+async function mrLeave(){
+  mrStop();
+  MR.joined = false; MR.broadcastReady = false;
+  if(MR.channel && MR.client){ try{ await MR.client.removeChannel(MR.channel); }catch(e){} }
+  MR.channel = null;
+  MR.status = 'خرجت من الغرفة.';
+  mrRender();
+}
+async function mrJoin(){
+  const input = $('#mr-room');
+  MR.room = mrRoomName(input ? input.value : MR.room);
+  localStorage.setItem('aplc_room', MR.room);
+  if(MR.joined && MR.channel){ MR.status = 'أنت داخل الغرفة بالفعل.'; mrRender(); return; }
+  const client = mrClient();
+  if(!client){ MR.joined = true; MR.broadcastReady = false; mrRender(); return; }
+  MR.channel = client.channel('meeting-room:' + MR.room, {config:{broadcast:{self:false}}});
+  MR.channel.on('broadcast', {event:'speech'}, msg => mrReceive(msg.payload));
+  MR.status = 'جارٍ الاتصال بالغرفة…'; mrRender();
+  MR.channel.subscribe(status => {
+    if(status === 'SUBSCRIBED'){ MR.joined = true; MR.broadcastReady = true; MR.status = 'متصل بالغرفة — الترجمة تصل لبقية المشاركين.'; }
+    else if(status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED'){ MR.broadcastReady = false; MR.status = 'تعذر اتصال Realtime بالغرفة؛ الترجمة المحلية ما زالت متاحة.'; }
+    mrRender();
+  });
+}
+async function mrHandleFinal(text){
+  const clean = String(text || '').trim(); if(!clean) return;
+  MR.interim = '';
+  const source = mrSource(), target = mrTarget();
+  const tr = await mrTranslate(clean, source, target);
+  if(!tr.text){ MR.status = 'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.'; mrRender(); return; }
+  const entry = {id:uid(), room:MR.room, sender:(me() && me().name) || 'أنا', senderId:(me() && me().id) || '', original:clean, translated:tr.text, source, target, provider:tr.provider, at:new Date().toISOString()};
+  mrAddEntry(entry);
+  const sent = await mrBroadcast(entry);
+  if(!sent && !MR.joined) mrSpeak(entry.translated, entry.target);
+  if(sent) MR.status = 'أُرسلت الترجمة إلى الغرفة.';
+  mrRender();
+}
+function mrStart(langOverride){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ VT.status = 'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.'; vtRender(); return; }
-  if(VT.listening) return;
+  if(!SR){ MR.status = 'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.'; mrRender(); return; }
+  if(MR.listening) return;
+  const source = mrSource();
+  const recLang = langOverride || (source === 'ar' ? 'ar-EG' : 'fil-PH');
   const rec = new SR();
-  rec.lang = VT.dir === 'ar-en' ? 'ar-EG' : 'en-US';
-  rec.continuous = true; rec.interimResults = true;
+  rec.lang = recLang; rec.continuous = true; rec.interimResults = true;
   rec.onresult = e => {
     let interim = '';
     for(let i = e.resultIndex; i < e.results.length; i++){
-      const t = e.results[i][0].transcript;
-      if(e.results[i].isFinal) vtHandleFinal(t); else interim += t;
+      const tx = e.results[i][0].transcript;
+      if(e.results[i].isFinal) mrHandleFinal(tx); else interim += tx;
     }
-    VT.interim = interim; vtRender();
+    MR.interim = interim; mrRender();
   };
-  rec.onerror = e => { VT.status = 'خطأ في التعرف على الصوت: ' + e.error; VT.listening = false; vtRender(); };
-  rec.onend = () => { VT.listening = false; vtRender(); };
-  VT.rec = rec; VT.listening = true; VT.status = 'جارٍ الاستماع… تحدث الآن.';
-  try{ rec.start(); }catch(e){ VT.listening = false; VT.status = 'تعذر بدء الاستماع: ' + e.message; }
-  vtRender();
+  rec.onerror = e => {
+    if(source === 'tl' && recLang === 'fil-PH' && (e.error === 'language-not-supported' || e.error === 'service-not-allowed')){
+      MR.status = 'fil-PH غير متاحة هنا؛ أجرّب tl-PH…'; MR.listening = false; mrRender();
+      setTimeout(() => { if(MR.wantListening) mrStart('tl-PH'); }, 180); return;
+    }
+    if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){ MR.wantListening = false; MR.status = 'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.'; }
+    else if(e.error !== 'no-speech' && e.error !== 'aborted'){ MR.status = 'خطأ في التعرف على الصوت: ' + e.error; }
+    MR.listening = false; mrRender();
+  };
+  rec.onend = () => {
+    MR.listening = false; mrRender();
+    if(MR.wantListening) setTimeout(() => { if(MR.wantListening && !MR.listening) mrStart(recLang); }, 250);
+  };
+  MR.rec = rec; MR.recLang = recLang; MR.wantListening = true; MR.listening = true;
+  MR.status = source === 'ar' ? 'جارٍ الاستماع بالعربية… تحدث الآن.' : 'جارٍ الاستماع بالفلبينية… تحدث الآن.';
+  try{ rec.start(); }catch(e){ MR.listening = false; MR.wantListening = false; MR.status = 'تعذر بدء الاستماع: ' + e.message; }
+  mrRender();
 }
-function vtStop(){ if(VT.rec){ try{ VT.rec.stop(); }catch(e){} } VT.listening = false; VT.status = 'توقف الاستماع.'; vtRender(); }
-function vtSetDir(d){ VT.dir = d; VT.voiceName = ''; if(VT.listening) vtStop(); vtRender(); const sel = $('#vt-voice'); if(sel) sel.innerHTML = vtVoiceOptions(); }
-function vtVoiceOptions(){
-  const vs = vtVoices();
-  return vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name===VT.voiceName?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">الصوت الافتراضي</option>';
+function mrStop(){ MR.wantListening = false; if(MR.rec){ try{ MR.rec.stop(); }catch(e){} } MR.listening = false; if(MR.status.startsWith('جارٍ الاستماع')) MR.status = 'توقف الاستماع.'; mrRender(); }
+function mrSetDir(d){ if(MR.listening) mrStop(); MR.dir = d; MR.interim = ''; mrRender(); }
+function mrManual(){ const v = $('#mr-manual'); if(v && v.value.trim()){ const tx = v.value; v.value = ''; mrHandleFinal(tx); } }
+function mrSetRoomFromInput(){ const input = $('#mr-room'); MR.room = mrRoomName(input ? input.value : MR.room); localStorage.setItem('aplc_room', MR.room); if(MR.videoOpen) mrToggleVideo(true); mrRender(); }
+function mrJitsiUrl(){ return 'https://meet.jit.si/' + encodeURIComponent(MR.room); }
+function mrVideoHtml(){
+  const name = encodeURIComponent((me() && me().name) || 'AI Production');
+  const src = mrJitsiUrl() + '#config.prejoinPageEnabled=false&userInfo.displayName="' + name + '"';
+  return `<iframe class="mr-frame" src="${src}" title="Jitsi video meeting" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen></iframe>`;
 }
-function vtRender(){
-  const tr = $('#vt-transcript'), tl = $('#vt-translated'), st = $('#vt-status'), btn = $('#vt-btn');
-  if(tr) tr.textContent = (VT.transcript + (VT.interim ? ' ' + VT.interim : '')) || '—';
-  if(tl) tl.textContent = VT.translated || '—';
-  if(st) st.textContent = VT.status || '';
-  if(btn) btn.textContent = VT.listening ? 'إيقاف الاستماع' : 'بدء الاستماع';
+function mrToggleVideo(open){
+  MR.videoOpen = !!open;
+  const wrap = $('#mr-video-wrap'); if(wrap) wrap.innerHTML = MR.videoOpen ? mrVideoHtml() : '<div class="mr-video-placeholder">الفيديو مغلق داخل التطبيق. افتحه هنا أو في تبويب جديد.</div>';
+  const openBtn = $('#mr-video-open'), closeBtn = $('#mr-video-close');
+  if(openBtn) openBtn.style.display = MR.videoOpen ? 'none' : '';
+  if(closeBtn) closeBtn.style.display = MR.videoOpen ? '' : 'none';
 }
-function vtManual(){ const v = $('#vt-manual'); if(v && v.value.trim()) vtHandleFinal(v.value); }
-function vtCard(){
+function mrRender(){
+  const st = $('#mr-status'), listen = $('#mr-listen-btn'), join = $('#mr-join-btn'), interim = $('#mr-interim'), log = $('#mr-log'), conn = $('#mr-conn'), room = $('#mr-room');
+  if(st) st.textContent = MR.status || '';
+  if(listen) listen.textContent = MR.listening ? 'إيقاف الاستماع' : 'بدء الاستماع';
+  if(join) join.textContent = MR.joined ? 'خروج من الغرفة' : 'دخول الغرفة';
+  if(interim) interim.textContent = MR.interim || '—';
+  if(log) log.innerHTML = mrLogHtml();
+  if(conn) conn.textContent = MR.broadcastReady ? 'Realtime متصل' : (MR.joined ? 'محلي فقط' : 'غير متصل');
+  if(room && document.activeElement !== room) room.value = MR.room;
+  const a = $('#mr-dir-ar'), b = $('#mr-dir-tl');
+  if(a) a.className = 'btn ' + (MR.dir === 'ar-tl' ? '' : 'ghost');
+  if(b) b.className = 'btn ' + (MR.dir === 'tl-ar' ? '' : 'ghost');
+}
+function mrCard(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const hasTts = 'speechSynthesis' in window;
-  const cfg = window.APP_CONFIG || {};
-  return `<div class="card"><h3>الترجمة الصوتية</h3>
-  <p class="small">تحدث بالعربية أو الإنجليزية، وسيترجم التطبيق كلامك وينطقه باللغة الأخرى. ${cfg.TRANSLATE_ENDPOINT ? 'نقطة ترجمة مضبوطة.' : 'بدون نقطة ترجمة مضبوطة يعمل قاموس عبارات اجتماعات محلي؛ الترجمة الكاملة تحتاج TRANSLATE_ENDPOINT في config.js.'}</p>
-  ${!SR ? '<div class="notice">التعرف على الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge، أو استخدم الإدخال اليدوي أدناه.</div>' : ''}
+  const realtimeMissing = LIVE && !(window.supabase && window.supabase.createClient);
+  return `<div class="card mr-card"><h3>غرفة اجتماعات لايف — فيديو وترجمة صوتية عربي ⇄ فلبيني</h3>
+  <p class="small">الفيديو أساسي داخل الغرفة عبر Jitsi بنفس كود الغرفة، وتتحكم في الكاميرا والميكروفون ومشاركة الشاشة من داخل Jitsi. الترجمة الصوتية تتم داخل التطبيق: يسمع كلامك، يترجمه، يرسله لبقية المشاركين عبر Supabase Realtime، وينطقه عندهم بلغة المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة، وليست مثالية دائمًا.</p>
+  ${!SR ? '<div class="notice">التعرف على الصوت غير مدعوم في هذا المتصفح. استخدم Chrome أو Edge على HTTPS، أو استخدم الإدخال اليدوي أدناه.</div>' : ''}
   ${!hasTts ? '<div class="notice">نطق الترجمة غير مدعوم في هذا المتصفح؛ ستظهر الترجمة نصًا فقط.</div>' : ''}
-  <div class="row">
-    <button class="btn ${VT.dir==='ar-en'?'':'ghost'}" onclick="vtSetDir('ar-en')">عربي ← إنجليزي</button>
-    <button class="btn ${VT.dir==='en-ar'?'':'ghost'}" onclick="vtSetDir('en-ar')">English ← عربي</button>
-    <button class="btn" id="vt-btn" onclick="VT.listening?vtStop():vtStart()">${VT.listening?'إيقاف الاستماع':'بدء الاستماع'}</button>
-    <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" style="width:auto" ${VT.speak?'checked':''} onchange="VT.speak=this.checked"> نطق الترجمة</label>
+  ${hasTts && !mrHasFilipinoVoice() ? '<div class="notice">لا يوجد صوت فلبيني واضح على هذا الجهاز؛ قد لا تُنطق الفلبينية بدقة هنا. جرّب جهازًا/متصفحًا فيه صوت fil-PH أو tl-PH.</div>' : ''}
+  ${realtimeMissing ? '<div class="notice">مكتبة Supabase Realtime لم تُحمّل؛ الفيديو والترجمة المحلية يعملان، لكن إرسال الترجمة بين الأجهزة يحتاج تحميل المكتبة.</div>' : ''}
+  <div class="form-grid"><div><label>اسم/كود الغرفة</label><input id="mr-room" value="${esc(MR.room)}" onchange="mrSetRoomFromInput()"></div>
+  <div><label>اتصال الترجمة</label><div class="vt-box" id="mr-conn">${MR.broadcastReady?'Realtime متصل':(MR.joined?'محلي فقط':'غير متصل')}</div></div></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="mr-join-btn" onclick="MR.joined?mrLeave():mrJoin()">${MR.joined?'خروج من الغرفة':'دخول الغرفة'}</button>
+    <button class="btn ${MR.dir==='ar-tl'?'':'ghost'}" id="mr-dir-ar" onclick="mrSetDir('ar-tl')">العربية → الفلبينية</button>
+    <button class="btn ${MR.dir==='tl-ar'?'':'ghost'}" id="mr-dir-tl" onclick="mrSetDir('tl-ar')">الفلبينية → العربية</button>
+    <button class="btn" id="mr-listen-btn" onclick="MR.listening?mrStop():mrStart()">${MR.listening?'إيقاف الاستماع':'بدء الاستماع'}</button>
+    <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" style="width:auto" ${MR.speak?'checked':''} onchange="MR.speak=this.checked"> النطق التلقائي عند الاستقبال</label>
   </div>
-  <label>صوت النطق</label><select id="vt-voice" onchange="VT.voiceName=this.value">${vtVoiceOptions()}</select>
-  <label>النص المسموع</label><div class="vt-box" id="vt-transcript">${esc((VT.transcript + (VT.interim?' '+VT.interim:'')) || '—')}</div>
-  <label>الترجمة</label><div class="vt-box" id="vt-translated">${esc(VT.translated || '—')}</div>
-  <div class="small" id="vt-status">${esc(VT.status||'')}</div>
-  <label>تجربة يدوية بدون ميكروفون</label>
-  <div class="row"><input id="vt-manual" placeholder="اكتب عبارة للترجمة والنطق" style="flex:1"><button class="btn ghost" onclick="vtManual()">ترجم وانطق</button></div>
+  <label>صوت النطق</label><select id="mr-voice" onchange="MR.voiceName=this.value">${mrVoiceOptions()}</select>
+  <div class="mr-video-head"><h3>فيديو الاجتماع</h3><div class="row">
+    <button class="btn" id="mr-video-open" onclick="mrToggleVideo(true)" style="display:${MR.videoOpen?'none':''}">فتح الفيديو داخل التطبيق</button>
+    <button class="btn ghost" id="mr-video-close" onclick="mrToggleVideo(false)" style="display:${MR.videoOpen?'':'none'}">إغلاق الفيديو</button>
+    <a class="btn ghost" href="${mrJitsiUrl()}" target="_blank" rel="noopener">فتح الفيديو في تبويب جديد</a>
+  </div></div>
+  <div id="mr-video-wrap">${MR.videoOpen ? mrVideoHtml() : '<div class="mr-video-placeholder">الفيديو مغلق داخل التطبيق. افتحه هنا أو في تبويب جديد.</div>'}</div>
+  <div class="small">إذا منع المتصفح التضمين أو لم تظهر الكاميرا داخل الإطار، استخدم «فتح الفيديو في تبويب جديد» بنفس كود الغرفة، واترك صفحة التطبيق مفتوحة للترجمة.</div>
+  <label>النص الجاري سماعه</label><div class="vt-box" id="mr-interim">${esc(MR.interim || '—')}</div>
+  <div class="small" id="mr-status">${esc(MR.status || '')}</div>
+  <label>تجربة يدوية / إرسال نص للغرفة</label>
+  <div class="row"><input id="mr-manual" placeholder="اكتب عبارة عربية أو فلبينية حسب الاتجاه" style="flex:1"><button class="btn ghost" onclick="mrManual()">ترجم وأرسل</button><button class="btn ghost" onclick="MR.log=[];mrRender()">مسح السجل</button></div>
+  <h3>سجل المحادثة</h3><div class="mr-log" id="mr-log">${mrLogHtml()}</div>
   </div>`;
 }
-if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => { const sel = $('#vt-voice'); if(sel) sel.innerHTML = vtVoiceOptions(); }; }
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => { const sel = $('#mr-voice'); if(sel) sel.innerHTML = mrVoiceOptions(); }; }
 function vMeetings(){
-  return vtCard() + `<div class="card"><h3>ساعات المدن</h3><div class="clocks" style="color:var(--text)">
+  return mrCard() + `<div class="card"><h3>ساعات المدن</h3><div class="clocks" style="color:var(--text)">
     <div><div class="c">Cairo</div><div class="t" data-clock="Africa/Cairo">--:--:--</div></div>
     <div><div class="c">Manila</div><div class="t" data-clock="Asia/Manila">--:--:--</div></div>
     <div><div class="c">Dubai</div><div class="t" data-clock="Asia/Dubai">--:--:--</div></div></div>
@@ -670,7 +807,7 @@ function vMeetings(){
     <label>الترجمة</label><input id="capt-${m.id}">
     <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('add_caption',{meeting_id:'${m.id}',text:$('#cap-${m.id}').value,translated:$('#capt-${m.id}').value})">إضافة كابشن</button>
     ${isLead()?`<button class="btn ghost" onclick="act('delete_meeting',{id:'${m.id}'})">حذف الاجتماع</button>`:''}</div>
-    <div class="small">يمكن أيضًا حفظ نتائج الترجمة الصوتية أعلاه ككابشن يدويًا عند الحاجة.</div>
+    <div class="small">سجل غرفة الاجتماعات أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.</div>
   </div>`).join('') || '<div class="small">لا اجتماعات.</div>'}
   ${isLead() ? `<h3>اجتماع جديد</h3><div class="form-grid"><div><label>العنوان</label><input id="mt-title"></div><div><label>ملاحظات</label><input id="mt-notes"></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_meeting',{title:$('#mt-title').value,notes:$('#mt-notes').value})">إضافة</button></div>` : ''}
