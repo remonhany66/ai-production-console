@@ -11,8 +11,8 @@ const STAGES = ['assigned','generating','lead_review','revisions','sent_dubai','
 const STAGE_LABEL = {assigned:'Assigned',generating:'Generating',lead_review:'Lead Review',revisions:'Revisions',sent_dubai:'Sent to Dubai',approved:'Approved'};
 
 const I18N = {
-  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة'},
-  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data'}
+  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة',configHint:'تأكد من تشغيل supabase/schema.sql ومن قيم config.js.',localNotice:'وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.',noPriorities:'لا أولويات عاجلة الآن.',withinBudget:'ضمن الميزانية',overBudget:'تجاوز الميزانية',warning80:'80%+',noDeadlines:'لا مواعيد مضبوطة.',noTeam:'لا فريق بعد.',lateBy:'متأخر {n} يوم',today:'اليوم',inDays:'بعد {n} يوم',reviewPrefix:'مراجعة',revisionsPrefix:'تعديلات',latePrefix:'متأخر',creditsPrefix:'كريديت',cityClocks:'ساعات المدن',overlapTitle:'مكتشف التداخل (بتوقيت القاهرة)',overlapHint:'أخضر: الكل داخل 09:00–18:00 · أصفر: داخل 07:00–21:00 · باهت: تجنّب',meetingsTitle:'الاجتماعات',noMeetings:'لا اجتماعات.',newMeeting:'اجتماع جديد',title:'العنوان',notes:'ملاحظات',add:'إضافة',followTask:'مهمة متابعة',captionText:'كابشن (النص)',captionTranslation:'الترجمة',addCaption:'إضافة كابشن',deleteMeeting:'حذف الاجتماع',savedCaptionsNote:'سجل LiveKit أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.',lkTitle:'غرفة LiveKit — فيديو وترجمة صوتية لايف',lkIntro:'اجتماع فيديو عبر LiveKit مع ترجمة صوتية فورية بين لغات متعددة. يسمع التطبيق كلامك، يترجمه، يرسله عبر LiveKit Data Channel، وينطقه عند المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة.',lkSetup:'إعداد LiveKit غير مكتمل: املأ LIVEKIT_URL وLIVEKIT_TOKEN_ENDPOINT في config.js، أو ضع LIVEKIT_TEST_TOKEN قصير العمر للاختبار. سر LiveKit لا يوضع في الواجهة أبدًا.',lkSdkMissing:'مكتبة LiveKit لم تُحمّل. تحقق من الاتصال أو حدّث الصفحة.',lkRoom:'اسم/كود الغرفة',lkParticipant:'اسم المشارك',lkConnection:'حالة الاتصال',lkConnect:'اتصال',lkDisconnect:'قطع الاتصال',lkMicOn:'تشغيل الميكروفون',lkMicOff:'كتم الميكروفون',lkCamOn:'تشغيل الكاميرا',lkCamOff:'إيقاف الكاميرا',lkScreenStart:'مشاركة الشاشة',lkScreenStop:'إيقاف المشاركة',lkConnected:'متصل بـ LiveKit',lkDisconnected:'غير متصل',lkConnecting:'جارٍ الاتصال بـ LiveKit…',lkSource:'لغة المصدر',lkTarget:'لغة الهدف',lkListenStart:'بدء الاستماع',lkListenStop:'إيقاف الاستماع',lkSpeakAuto:'النطق التلقائي عند الاستقبال',lkVoice:'صوت النطق',lkDefaultVoice:'الصوت الافتراضي',lkNoVoice:'لا يوجد صوت مناسب للغة الهدف على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق بدقة.',lkInterim:'النص الجاري سماعه',lkManual:'تجربة يدوية / إرسال نص للغرفة',lkManualPlaceholder:'اكتب عبارة بلغة المصدر',lkTranslateSend:'ترجم وأرسل',lkClearLog:'مسح السجل',lkLog:'سجل المحادثة',lkNoEntries:'لا مقاطع بعد. اتصل بالغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.',lkLocalOnly:'ترجمة محلية فقط — اتصل بـ LiveKit لإرسالها لبقية المشاركين.',lkSent:'أُرسلت الترجمة عبر LiveKit.',lkListening:'جارٍ الاستماع… تحدث الآن.',lkStopped:'توقف الاستماع.',lkSpeechUnsupported:'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.',lkMicDenied:'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.',lkSpeechError:'خطأ في التعرف على الصوت',lkTranslateFail:'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.',lkVideo:'فيديو الاجتماع',lkNoParticipants:'لا مشاركين بعد. اتصل بالغرفة لبدء الفيديو.',lkYou:'أنت',lkTokenFail:'تعذر الحصول على توكن LiveKit',lkConnectFail:'تعذر الاتصال بـ LiveKit',lkDataFail:'تعذر إرسال الترجمة عبر LiveKit'},
+  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data',configHint:'Check that supabase/schema.sql ran and config.js values are correct.',localNotice:'Local demo mode: data stays on this device only. Fill config.js with Supabase values for multi-device sync.',noPriorities:'No urgent priorities now.',withinBudget:'Within budget',overBudget:'Over budget',warning80:'80%+',noDeadlines:'No deadlines set.',noTeam:'No team yet.',lateBy:'{n} days late',today:'Today',inDays:'In {n} days',reviewPrefix:'Review',revisionsPrefix:'Revisions',latePrefix:'Late',creditsPrefix:'Credits',cityClocks:'City clocks',overlapTitle:'Overlap finder (Cairo time)',overlapHint:'Green: everyone within 09:00–18:00 · Yellow: within 07:00–21:00 · Faded: avoid',meetingsTitle:'Meetings',noMeetings:'No meetings.',newMeeting:'New meeting',title:'Title',notes:'Notes',add:'Add',followTask:'Follow-up task',captionText:'Caption (text)',captionTranslation:'Translation',addCaption:'Add caption',deleteMeeting:'Delete meeting',savedCaptionsNote:'The LiveKit log above is live in-session; manual captions here stay saved with the meeting when needed.',lkTitle:'LiveKit room — video and live voice translation',lkIntro:'LiveKit video meeting with instant voice translation across multiple languages. The app hears your speech, translates it, sends it over the LiveKit Data Channel, and speaks it for listeners when speech is enabled. Translation quality depends on audio clarity and the service.',lkSetup:'LiveKit setup is incomplete: fill LIVEKIT_URL and LIVEKIT_TOKEN_ENDPOINT in config.js, or set a short-lived LIVEKIT_TEST_TOKEN for testing. Never put the LiveKit secret in the frontend.',lkSdkMissing:'The LiveKit SDK did not load. Check the connection or refresh the page.',lkRoom:'Room name/code',lkParticipant:'Participant name',lkConnection:'Connection status',lkConnect:'Connect',lkDisconnect:'Disconnect',lkMicOn:'Unmute microphone',lkMicOff:'Mute microphone',lkCamOn:'Turn camera on',lkCamOff:'Turn camera off',lkScreenStart:'Share screen',lkScreenStop:'Stop sharing',lkConnected:'Connected to LiveKit',lkDisconnected:'Disconnected',lkConnecting:'Connecting to LiveKit…',lkSource:'Source language',lkTarget:'Target language',lkListenStart:'Start listening',lkListenStop:'Stop listening',lkSpeakAuto:'Speak translations automatically',lkVoice:'Speech voice',lkDefaultVoice:'Default voice',lkNoVoice:'No suitable voice for the target language on this device; the browser may use a default voice or speak inaccurately.',lkInterim:'Live heard text',lkManual:'Manual test / send text to room',lkManualPlaceholder:'Type a phrase in the source language',lkTranslateSend:'Translate and send',lkClearLog:'Clear log',lkLog:'Conversation log',lkNoEntries:'No segments yet. Connect to the room and start listening, or try manual input.',lkLocalOnly:'Local translation only — connect to LiveKit to send it to other participants.',lkSent:'Translation sent over LiveKit.',lkListening:'Listening… speak now.',lkStopped:'Listening stopped.',lkSpeechUnsupported:'Speech recognition is not supported here. Use Chrome or Edge over HTTPS, or type manually.',lkMicDenied:'Microphone permission denied. Enable microphone access for the browser and try again.',lkSpeechError:'Speech recognition error',lkTranslateFail:'Could not translate this segment. Check the connection or try a clearer phrase.',lkVideo:'Meeting video',lkNoParticipants:'No participants yet. Connect to the room to start video.',lkYou:'You',lkTokenFail:'Could not get a LiveKit token',lkConnectFail:'Could not connect to LiveKit',lkDataFail:'Could not send translation over LiveKit'}
 };
 let lang = localStorage.getItem('aplc_lang') || 'ar';
 let theme = localStorage.getItem('aplc_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -232,7 +232,7 @@ async function act(action, payload){ try{ await Store.mutate(token, action, payl
 function setLang(l){ lang = l; localStorage.setItem('aplc_lang', l); applyChrome(); if(D) render(); else boot(); }
 function setTheme(th){ theme = th; localStorage.setItem('aplc_theme', th); applyChrome(); if(D) render(); else boot(); }
 function setTab(tb){ tab = tb; render(); }
-async function doLogout(){ try{ await Store.logout(token); }catch(e){} token = ''; D = null; localStorage.removeItem('aplc_token'); boot(); }
+async function doLogout(){ try{ await lkDisconnect(false); }catch(e){} try{ await Store.logout(token); }catch(e){} token = ''; D = null; localStorage.removeItem('aplc_token'); boot(); }
 async function doLogin(){
   try{ const r = await Store.login($('#g-name').value, $('#g-code').value); token = r.token; localStorage.setItem('aplc_token', token); await refresh(); }
   catch(e){ showError(e); }
@@ -248,7 +248,7 @@ async function doDemoSeed(){
 async function boot(){
   clearInterval(clockTimer);
   let has = false;
-  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">تأكد من تشغيل supabase/schema.sql ومن قيم config.js.</p></div></div>'; return; }
+  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">' + t('configHint') + '</p></div></div>'; return; }
   if(token){ try{ await refresh(); return; }catch(e){ token = ''; localStorage.removeItem('aplc_token'); } }
   $('#app').innerHTML = `
   <div class="topbar"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div>
@@ -265,7 +265,7 @@ async function boot(){
       ${!LIVE && !has ? `<button class="btn ghost" onclick="doDemoSeed()">${t('demoSeed')}</button>` : ''}
     </div>
     <p class="small">${has ? t('gateLoginHint') : t('gateSetupHint')}</p>
-    ${!LIVE ? '<div class="notice">وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.</div>' : ''}
+    ${!LIVE ? '<div class="notice">' + t('localNotice') + '</div>' : ''}
   </div><div class="footer">Different Businesses. One Vision.</div></div>`;
 }
 function navItems(){
@@ -289,6 +289,7 @@ function render(){
     <div class="footer">Different Businesses. One Vision.</div></main>
   </div>`;
   startClocks();
+  if(tab === 'meetings') lkAfterRender();
 }
 function startClocks(){
   const tick = () => document.querySelectorAll('[data-clock]').forEach(el => {
@@ -296,15 +297,7 @@ function startClocks(){
   });
   tick(); clockTimer = setInterval(tick, 1000);
 }
-function daysLeft(d){ if(!d) return ''; const n = Math.ceil((new Date(d) - new Date(new Date().toDateString())) / 864e5); return n < 0 ? `متأخر ${-n} يوم` : n === 0 ? 'اليوم' : `بعد ${n} يوم`; }
-function creditTotals(){
-  const perEp = {}, perTool = {}, perEmp = {};
-  (D.shots||[]).forEach(s => { perEp[s.episode_id] = (perEp[s.episode_id]||0) + (+s.credits_used||0);
-    perTool[s.tool] = (perTool[s.tool]||0) + (+s.credits_used||0);
-    if(s.assignee_id) perEmp[s.assignee_id] = (perEmp[s.assignee_id]||0) + (+s.credits_used||0); });
-  (D.credit_logs||[]).forEach(c => { perEp[c.episode_id] = (perEp[c.episode_id]||0) + (+c.credits||0); perTool[c.tool] = (perTool[c.tool]||0) + (+c.credits||0); });
-  return {perEp, perTool, perEmp};
-}
+function daysLeft(d){ if(!d) return ''; const n = Math.ceil((new Date(d) - new Date(new Date().toDateString())) / 864e5); return n < 0 ? t('lateBy').replace('{n}', -n) : n === 0 ? t('today') : t('inDays').replace('{n}', n); }
 function vDashboard(){
   const shots = D.shots || [];
   const waiting = shots.filter(s => s.stage === 'lead_review').length;
@@ -316,10 +309,10 @@ function vDashboard(){
   const pct = totalBudget ? Math.min(100, Math.round(totalUsed / totalBudget * 100)) : 0;
   const ringColor = pct >= 100 ? 'var(--red)' : pct >= 80 ? 'var(--amber)' : 'var(--sky)';
   const priorities = [];
-  shots.filter(s => s.stage === 'lead_review').forEach(s => priorities.push(`مراجعة: ${s.description} (${episodeCode(s.episode_id)})`));
-  shots.filter(s => s.stage === 'revisions').forEach(s => priorities.push(`تعديلات: ${s.description}`));
-  shots.filter(s => s.due_date && daysLeft(s.due_date).startsWith('متأخر')).forEach(s => priorities.push(`متأخر: ${s.description}`));
-  (D.episodes||[]).forEach(e => { const u = perEp[e.id]||0; if(e.credit_budget && u / e.credit_budget >= .8) priorities.push(`كريديت ${e.code}: ${Math.round(u/e.credit_budget*100)}%`); });
+  shots.filter(s => s.stage === 'lead_review').forEach(s => priorities.push(`${t('reviewPrefix')}: ${s.description} (${episodeCode(s.episode_id)})`));
+  shots.filter(s => s.stage === 'revisions').forEach(s => priorities.push(`${t('revisionsPrefix')}: ${s.description}`));
+  shots.filter(s => s.due_date && new Date(s.due_date) < new Date(new Date().toDateString())).forEach(s => priorities.push(`${t('latePrefix')}: ${s.description}`));
+  (D.episodes||[]).forEach(e => { const u = perEp[e.id]||0; if(e.credit_budget && u / e.credit_budget >= .8) priorities.push(`${t('creditsPrefix')} ${e.code}: ${Math.round(u/e.credit_budget*100)}%`); });
   const deadlines = [...(D.episodes||[])].filter(e => e.deadline).sort((a,b) => a.deadline < b.deadline ? -1 : 1).slice(0,5);
   const workload = (D.profiles||[]).filter(p => p.role !== 'creative').map(p => ({p, n: shots.filter(s => s.assignee_id === p.id && s.stage !== 'approved').length}));
   const maxW = Math.max(1, ...workload.map(w => w.n));
@@ -342,10 +335,10 @@ function vDashboard(){
     <div class="card stat"><div class="num" style="color:var(--green)">${approved}</div><div class="lbl">${t('approved')}</div></div>
   </div>
   <div class="grid">
-    <div class="card"><h3>${t('priorities')}</h3>${priorities.length ? priorities.slice(0,8).map(p => `<div>• ${esc(p)}</div>`).join('') : '<div class="small">لا أولويات عاجلة الآن.</div>'}</div>
-    <div class="card"><h3>${t('creditsRing')}</h3><div class="ringwrap"><div class="ring" style="background:conic-gradient(${ringColor} ${pct*3.6}deg, var(--border) 0)"><span>${pct}%</span></div><div>${totalUsed} / ${totalBudget || '—'}<div class="small">${pct>=100?'<span class="chip over">Over budget</span>':pct>=80?'<span class="chip warn">80%+</span>':'<span class="chip ok">ضمن الميزانية</span>'}</div></div></div></div>
-    <div class="card"><h3>${t('deadlines')}</h3>${deadlines.length ? deadlines.map(e => `<div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span class="chip">${esc(e.deadline)} · ${daysLeft(e.deadline)}</span></div>`).join('') : '<div class="small">لا مواعيد مضبوطة.</div>'}</div>
-    <div class="card"><h3>${t('workload')}</h3>${workload.map(w => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(w.p.name)}</span><span class="small">${w.n}</span></div><div class="bar"><i style="width:${Math.round(w.n/maxW*100)}%"></i></div></div>`).join('') || '<div class="small">لا فريق بعد.</div>'}</div>
+    <div class="card"><h3>${t('priorities')}</h3>${priorities.length ? priorities.slice(0,8).map(p => `<div>• ${esc(p)}</div>`).join('') : '<div class="small">' + t('noPriorities') + '</div>'}</div>
+    <div class="card"><h3>${t('creditsRing')}</h3><div class="ringwrap"><div class="ring" style="background:conic-gradient(${ringColor} ${pct*3.6}deg, var(--border) 0)"><span>${pct}%</span></div><div>${totalUsed} / ${totalBudget || '—'}<div class="small">${pct>=100?'<span class="chip over">' + t('overBudget') + '</span>':pct>=80?'<span class="chip warn">' + t('warning80') + '</span>':'<span class="chip ok">' + t('withinBudget') + '</span>'}</div></div></div></div>
+    <div class="card"><h3>${t('deadlines')}</h3>${deadlines.length ? deadlines.map(e => `<div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span class="chip">${esc(e.deadline)} · ${daysLeft(e.deadline)}</span></div>`).join('') : '<div class="small">' + t('noDeadlines') + '</div>'}</div>
+    <div class="card"><h3>${t('workload')}</h3>${workload.map(w => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(w.p.name)}</span><span class="small">${w.n}</span></div><div class="bar"><i style="width:${Math.round(w.n/maxW*100)}%"></i></div></div>`).join('') || '<div class="small">' + t('noTeam') + '</div>'}</div>
   </div>`;
 }
 function shotCard(s, inReview){
@@ -364,7 +357,7 @@ function shotCard(s, inReview){
     ${s.stage === 'sent_dubai' && isCreative() ? `<div class="row" style="margin-top:8px"><button class="btn" onclick="act('approve_final',{id:'${s.id}'})">اعتماد نهائي</button><button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">طلب تعديلات</button></div>` : ''}
     <details style="margin-top:8px"><summary class="small">كريديت / ملاحظات / رابط Drive</summary>
       <label>الكريديت المستهلك</label><input id="cr-${s.id}" type="number" value="${s.credits_used||0}">
-      <label>ملاحظات</label><input id="nt-${s.id}" value="${esc(s.notes||'')}">
+      <label>${t('notes')}</label><input id="nt-${s.id}" value="${esc(s.notes||'')}">
       <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveShotWorking('${s.id}')">حفظ</button></div>
       <label>اسم الملف المرفوع على Drive</label><input id="uf-${s.id}" placeholder="shot_v1.mp4">
       <label>رابط Drive</label><input id="ul-${s.id}" placeholder="https://drive.google.com/...">
@@ -460,10 +453,10 @@ function vTasks(){
   ${(D.tasks||[]).map(tk => `<div class="shot"><div class="desc">${esc(tk.title)}</div><div class="small">${esc(profileName(tk.assignee_id))} · ${esc(tk.status)} ${tk.due_date?'· '+esc(tk.due_date)+' · '+daysLeft(tk.due_date):''}</div>
   <div class="row" style="margin-top:6px"><select onchange="act('save_task',{id:'${tk.id}',status:this.value})">${['open','doing','done'].map(x=>`<option ${tk.status===x?'selected':''}>${x}</option>`).join('')}</select>
   ${isLead()?`<button class="btn ghost" onclick="act('delete_task',{id:'${tk.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا مهام.</div>'}
-  ${isLead() ? `<h3>مهمة جديدة</h3><div class="form-grid"><div><label>العنوان</label><input id="tk-title"></div>
+  ${isLead() ? `<h3>مهمة جديدة</h3><div class="form-grid"><div><label>${t('title')}</label><input id="tk-title"></div>
   <div><label>المسند إليه</label><select id="tk-asg"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
   <div><label>الموعد</label><input id="tk-due" type="date"></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_task',{title:$('#tk-title').value,assignee_id:$('#tk-asg').value,due_date:$('#tk-due').value})">إضافة</button></div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_task',{title:$('#tk-title').value,assignee_id:$('#tk-asg').value,due_date:$('#tk-due').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vBible(){
@@ -471,25 +464,25 @@ function vBible(){
   return `<div class="card"><h3>Continuity Bible</h3>
   ${cats.map(c => `<h4>${c}</h4>${(D.continuity_items||[]).filter(i=>i.category===c).map(i=>`<div class="shot"><div class="desc">${esc(i.title)}</div><div>${esc(i.body)}</div>${isLead()?`<button class="btn ghost" onclick="act('delete_continuity',{id:'${i.id}'})">حذف</button>`:''}</div>`).join('') || '<div class="small">فارغ</div>'}`).join('')}
   ${isLead() ? `<h3>إضافة</h3><div class="form-grid"><div><label>الفئة</label><select id="cb-cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
-  <div><label>العنوان</label><input id="cb-title"></div></div><label>الوصف</label><textarea id="cb-body" rows="3"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_continuity',{category:$('#cb-cat').value,title:$('#cb-title').value,body:$('#cb-body').value})">إضافة</button></div>` : ''}
+  <div><label>${t('title')}</label><input id="cb-title"></div></div><label>الوصف</label><textarea id="cb-body" rows="3"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_continuity',{category:$('#cb-cat').value,title:$('#cb-title').value,body:$('#cb-body').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vPrompts(){
   return `<div class="card"><h3>مكتبة البرومبتات</h3>
   ${(D.prompts||[]).map(p => `<div class="shot"><div class="row"><span class="chip">${esc(p.shot_type)}</span><b>${esc(p.title)}</b></div><div>${esc(p.body)}</div>
   <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="copyText(${JSON.stringify(p.body)})">نسخ</button>${isLead()?`<button class="btn ghost" onclick="act('delete_prompt',{id:'${p.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا برومبتات.</div>'}
-  ${isLead() ? `<h3>إضافة</h3><div class="form-grid"><div><label>العنوان</label><input id="pr-title"></div><div><label>نوع الشوت</label><input id="pr-type"></div></div>
+  ${isLead() ? `<h3>إضافة</h3><div class="form-grid"><div><label>${t('title')}</label><input id="pr-title"></div><div><label>نوع الشوت</label><input id="pr-type"></div></div>
   <label>البرومبت</label><textarea id="pr-body" rows="3"></textarea>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_prompt',{title:$('#pr-title').value,shot_type:$('#pr-type').value,body:$('#pr-body').value})">إضافة</button></div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_prompt',{title:$('#pr-title').value,shot_type:$('#pr-type').value,body:$('#pr-body').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 function vRequests(){
   return `<div class="card"><h3>طلبات جانبية (تصميم / عروض)</h3>
   ${(D.side_requests||[]).map(r => `<div class="shot"><div class="desc">${esc(r.title)}</div><div class="small">${esc(r.kind)} · ${esc(r.status)}</div>
   <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="act('save_request',{id:'${r.id}',status:'${r.status==='done'?'open':'done'}'})">${r.status==='done'?'إعادة فتح':'تم'}</button>${isLead()?`<button class="btn ghost" onclick="act('delete_request',{id:'${r.id}'})">حذف</button>`:''}</div></div>`).join('') || '<div class="small">لا طلبات.</div>'}
-  ${!me() || me().role !== 'employee' ? `<h3>طلب جديد</h3><div class="form-grid"><div><label>العنوان</label><input id="rq-title"></div><div><label>النوع</label><select id="rq-kind"><option>Design</option><option>Deck</option></select></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_request',{title:$('#rq-title').value,kind:$('#rq-kind').value})">إضافة</button></div>` : ''}
+  ${!me() || me().role !== 'employee' ? `<h3>طلب جديد</h3><div class="form-grid"><div><label>${t('title')}</label><input id="rq-title"></div><div><label>النوع</label><select id="rq-kind"><option>Design</option><option>Deck</option></select></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_request',{title:$('#rq-title').value,kind:$('#rq-kind').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 /* ---------------- Credits ---------------- */
@@ -497,7 +490,7 @@ function vCredits(){
   const {perEp, perTool, perEmp} = creditTotals();
   return `<div class="card"><h3>الكريديت لكل حلقة</h3>
   ${(D.episodes||[]).map(e => { const u = perEp[e.id]||0; const pct = e.credit_budget?Math.round(u/e.credit_budget*100):0; const cls = pct>=100?'over':pct>=80?'warn':'';
-    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span>${u} / ${e.credit_budget||0} ${pct>=100?'<span class="chip over">Over budget</span>':pct>=80?'<span class="chip warn">80%+</span>':''}</span></div><div class="bar"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div></div>`; }).join('') || '<div class="small">لا حلقات.</div>'}
+    return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(e.code)} — ${esc(e.title)}</span><span>${u} / ${e.credit_budget||0} ${pct>=100?'<span class="chip over">' + t('overBudget') + '</span>':pct>=80?'<span class="chip warn">' + t('warning80') + '</span>':''}</span></div><div class="bar"><i class="${cls}" style="width:${Math.min(100,pct)}%"></i></div></div>`; }).join('') || '<div class="small">لا حلقات.</div>'}
   </div>
   <div class="grid"><div class="card"><h3>لكل أداة</h3>${Object.entries(perTool).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div>`).join('') || '<div class="small">لا استهلاك.</div>'}</div>
   <div class="card"><h3>لكل موظف (من كريديت الشوتات)</h3>${Object.entries(perEmp).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${esc(profileName(k))}</span><b>${v}</b></div>`).join('') || '<div class="small">لا استهلاك.</div>'}</div></div>
@@ -505,7 +498,7 @@ function vCredits(){
   ${(D.episodes||[]).map(e => `<div class="shot"><div class="desc">${esc(e.code)} — ${esc(e.title)}</div><div class="small">ميزانية: ${e.credit_budget||0} · موعد: ${esc(e.deadline||'—')} · Drive: ${e.drive_folder?esc(e.drive_folder):'غير مضبوط'}</div>
   ${isLead() ? `<div class="form-grid"><div><label>الميزانية</label><input id="ep-b-${e.id}" type="number" value="${e.credit_budget||0}"></div><div><label>مجلد Drive (رابط/معرف)</label><input id="ep-d-${e.id}" value="${esc(e.drive_folder||'')}"></div><div><label>الموعد</label><input id="ep-dl-${e.id}" type="date" value="${esc(e.deadline||'')}"></div></div>
   <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('save_episode',{id:'${e.id}',code:${JSON.stringify(e.code)},title:${JSON.stringify(e.title)},credit_budget:$('#ep-b-${e.id}').value,drive_folder:$('#ep-d-${e.id}').value,deadline:$('#ep-dl-${e.id}').value})">حفظ</button><button class="btn ghost" onclick="act('delete_episode',{id:'${e.id}'})">حذف</button></div>` : ''}</div>`).join('')}
-  ${isLead() ? `<h3>حلقة جديدة</h3><div class="form-grid"><div><label>الكود</label><input id="ep-code" placeholder="E3"></div><div><label>العنوان</label><input id="ep-title"></div><div><label>الميزانية</label><input id="ep-budget" type="number" value="1000"></div><div><label>الموعد</label><input id="ep-deadline" type="date"></div><div><label>مجلد Drive</label><input id="ep-drive"></div></div>
+  ${isLead() ? `<h3>حلقة جديدة</h3><div class="form-grid"><div><label>الكود</label><input id="ep-code" placeholder="E3"></div><div><label>${t('title')}</label><input id="ep-title"></div><div><label>الميزانية</label><input id="ep-budget" type="number" value="1000"></div><div><label>الموعد</label><input id="ep-deadline" type="date"></div><div><label>مجلد Drive</label><input id="ep-drive"></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_episode',{code:$('#ep-code').value,title:$('#ep-title').value,credit_budget:$('#ep-budget').value,deadline:$('#ep-deadline').value,drive_folder:$('#ep-drive').value})">إضافة حلقة</button></div>` : ''}
   </div>
   <div class="card"><h3>سجل الاستهلاك اليومي</h3>
@@ -528,71 +521,183 @@ function overlapCells(){
   }
   return cells.sort((a,b) => a.c - b.c);
 }
-/* ---------------- Live meeting room: Jitsi video + Arabic/Filipino voice translation ---------------- */
-const MR = {
-  room: localStorage.getItem('aplc_room') || 'skyblue-ai-production',
-  dir: 'ar-tl', joined:false, broadcastReady:false, listening:false, wantListening:false,
-  speak:true, rec:null, recLang:'', interim:'', status:'', voiceName:'', videoOpen:true,
-  client:null, channel:null, log:[]
+/* ---------------- LiveKit meeting room + multilingual voice translation ---------------- */
+const LiveKitClient = window.LivekitClient || window.LiveKitClient || window.livekitClient || null;
+const LK_LANGS = [
+  {code:'ar', api:'ar', rec:'ar-EG', tts:'ar-EG', ar:'العربية', en:'Arabic'},
+  {code:'tl', api:'tl', rec:'fil-PH', fallbackRec:'tl-PH', tts:'fil-PH', ar:'الفلبينية', en:'Filipino'},
+  {code:'en', api:'en', rec:'en-US', tts:'en-US', ar:'الإنجليزية', en:'English'},
+  {code:'es', api:'es', rec:'es-ES', tts:'es-ES', ar:'الإسبانية', en:'Spanish'},
+  {code:'fr', api:'fr', rec:'fr-FR', tts:'fr-FR', ar:'الفرنسية', en:'French'},
+  {code:'de', api:'de', rec:'de-DE', tts:'de-DE', ar:'الألمانية', en:'German'}
+];
+const LK = {
+  roomName: localStorage.getItem('aplc_livekit_room') || 'skyblue-ai-production',
+  room:null, connected:false, connecting:false, mic:true, cam:true, screen:false,
+  source: localStorage.getItem('aplc_lk_source') || 'ar',
+  target: localStorage.getItem('aplc_lk_target') || 'tl',
+  speak:true, listening:false, wantListening:false, rec:null, recLang:'', interim:'', status:'', voiceName:'', log:[]
 };
-const MR_GLOSSARY_AR_TL = {
-  'مرحبا':'Kumusta','صباح الخير':'Magandang umaga','مساء الخير':'Magandang gabi','شكرا':'Salamat','شكرا لك':'Salamat sa iyo','شكرا جزيلا':'Maraming salamat',
-  'هل تسمعني':'Naririnig mo ba ako?','أنا أسمعك':'Naririnig kita','لنبدأ الاجتماع':'Simulan na natin ang meeting','انتهى الاجتماع':'Tapos na ang meeting',
-  'من فضلك كرر':'Pakiulit, please','تحدث ببطء من فضلك':'Magsalita nang dahan-dahan, please','أنا أفهم':'Naiintindihan ko','لا أفهم':'Hindi ko naiintindihan',
-  'نحتاج مراجعة الشوت':'Kailangan nating i-review ang shot','الشوت جاهز':'Handa na ang shot','الشوت معتمد':'Approved na ang shot',
-  'نحتاج تعديلات':'Kailangan ng revisions','أرسل إلى دبي':'Ipadala sa Dubai','ما هو الموعد النهائي':'Ano ang deadline?','الموعد النهائي اليوم':'Ngayon ang deadline','الموعد النهائي غدا':'Bukas ang deadline',
-  'كم استهلكنا من الكريديت':'Ilang credits ang nagamit natin?','تجاوزنا الميزانية':'Lumampas tayo sa budget','الشخصية غير متسقة':'Hindi consistent ang character',
-  'الإضاءة مختلفة':'Iba ang lighting','نحتاج لقطة قريبة':'Kailangan natin ng close-up shot','ابدأ التوليد':'Simulan ang generation','توقف':'Huminto','انتظر من فضلك':'Maghintay, please',
-  'تحقق من الاستمرارية':'I-check ang continuity','ارفع الملف':'I-upload ang file','أرسل الرابط':'Ipadala ang link','هذا عاجل':'Urgent ito','أحتاج مساعدة':'Kailangan ko ng tulong',
-  'زاوية الكاميرا':'Camera angle','مشهد الحوار':'Dialogue scene','الخلفية':'Background','الألوان':'Mga kulay','الصوت':'Audio','الترجمة النصية':'Subtitles','عمل جيد':'Magandang trabaho',
-  'اليوم':'ngayon','غدا':'bukas','جاهز':'handa','معتمد':'approved','تعديلات':'revisions','مراجعة':'review','شوت':'shot','لقطة':'shot','كريديت':'credits','ميزانية':'budget'
+const LK_GLOSSARY = {
+  'ar|tl':{'مرحبا':'Kumusta','شكرا':'Salamat','من فضلك كرر':'Pakiulit, please','لنبدأ الاجتماع':'Simulan na natin ang meeting','الشوت جاهز':'Handa na ang shot','نحتاج تعديلات':'Kailangan ng revisions','أرسل إلى دبي':'Ipadala sa Dubai','الموعد النهائي اليوم':'Ngayon ang deadline','هل تسمعني':'Naririnig mo ba ako?','عمل جيد':'Magandang trabaho'},
+  'tl|ar':{'kumusta':'مرحبا','salamat':'شكرا','pakiulit':'من فضلك كرر','simulan na natin ang meeting':'لنبدأ الاجتماع','handa na ang shot':'الشوت جاهز','kailangan ng revisions':'نحتاج تعديلات','ipadala sa dubai':'أرسل إلى دبي','ngayon ang deadline':'الموعد النهائي اليوم','naririnig mo ba ako':'هل تسمعني؟','magandang trabaho':'عمل جيد'},
+  'ar|en':{'مرحبا':'Hello','شكرا':'Thank you','من فضلك كرر':'Please repeat','لنبدأ الاجتماع':'Let us start the meeting','الشوت جاهز':'The shot is ready','نحتاج تعديلات':'We need revisions','أرسل إلى دبي':'Send it to Dubai','الموعد النهائي اليوم':'The deadline is today','هل تسمعني':'Can you hear me?','عمل جيد':'Good work'},
+  'en|ar':{'hello':'مرحبا','thank you':'شكرا','please repeat':'من فضلك كرر','let us start the meeting':'لنبدأ الاجتماع','the shot is ready':'الشوت جاهز','we need revisions':'نحتاج تعديلات','send it to dubai':'أرسل إلى دبي','the deadline is today':'الموعد النهائي اليوم','can you hear me':'هل تسمعني؟','good work':'عمل جيد'},
+  'en|tl':{'hello':'Kumusta','thank you':'Salamat','please repeat':'Pakiulit, please','let us start the meeting':'Simulan na natin ang meeting','the shot is ready':'Handa na ang shot','we need revisions':'Kailangan ng revisions','send it to dubai':'Ipadala sa Dubai','the deadline is today':'Ngayon ang deadline','can you hear me':'Naririnig mo ba ako?','good work':'Magandang trabaho'},
+  'tl|en':{'kumusta':'Hello','salamat':'Thank you','pakiulit':'Please repeat','simulan na natin ang meeting':'Let us start the meeting','handa na ang shot':'The shot is ready','kailangan ng revisions':'We need revisions','ipadala sa dubai':'Send it to Dubai','ngayon ang deadline':'The deadline is today','naririnig mo ba ako':'Can you hear me?','magandang trabaho':'Good work'}
 };
-const MR_GLOSSARY_TL_AR = {
-  'kumusta':'مرحبا','magandang umaga':'صباح الخير','magandang gabi':'مساء الخير','salamat':'شكرا','salamat sa iyo':'شكرا لك','maraming salamat':'شكرا جزيلا',
-  'naririnig mo ba ako':'هل تسمعني؟','naririnig kita':'أنا أسمعك','simulan na natin ang meeting':'لنبدأ الاجتماع','tapos na ang meeting':'انتهى الاجتماع',
-  'pakiulit':'من فضلك كرر','magsalita nang dahan-dahan':'تحدث ببطء من فضلك','naiintindihan ko':'أنا أفهم','hindi ko naiintindihan':'لا أفهم',
-  'kailangan nating i-review ang shot':'نحتاج مراجعة الشوت','handa na ang shot':'الشوت جاهز','approved na ang shot':'الشوت معتمد',
-  'kailangan ng revisions':'نحتاج تعديلات','ipadala sa dubai':'أرسل إلى دبي','ano ang deadline':'ما هو الموعد النهائي؟','ngayon ang deadline':'الموعد النهائي اليوم','bukas ang deadline':'الموعد النهائي غدا',
-  'ilang credits ang nagamit natin':'كم استهلكنا من الكريديت؟','lumampas tayo sa budget':'تجاوزنا الميزانية','hindi consistent ang character':'الشخصية غير متسقة',
-  'iba ang lighting':'الإضاءة مختلفة','kailangan natin ng close-up shot':'نحتاج لقطة قريبة','simulan ang generation':'ابدأ التوليد','huminto':'توقف','maghintay':'انتظر من فضلك',
-  'i-check ang continuity':'تحقق من الاستمرارية','i-upload ang file':'ارفع الملف','ipadala ang link':'أرسل الرابط','urgent ito':'هذا عاجل','kailangan ko ng tulong':'أحتاج مساعدة',
-  'camera angle':'زاوية الكاميرا','dialogue scene':'مشهد الحوار','background':'الخلفية','mga kulay':'الألوان','audio':'الصوت','subtitles':'الترجمة النصية','magandang trabaho':'عمل جيد',
-  'ngayon':'اليوم','bukas':'غدا','handa':'جاهز','approved':'معتمد','revisions':'تعديلات','review':'مراجعة','shot':'شوت','credits':'كريديت','budget':'ميزانية'
-};
-function mrRoomName(v){ return String(v || '').trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-_]/g,'').slice(0,64) || 'skyblue-ai-production'; }
-function mrSource(){ return MR.dir === 'ar-tl' ? 'ar' : 'tl'; }
-function mrTarget(){ return MR.dir === 'ar-tl' ? 'tl' : 'ar'; }
-function mrNorm(s){ return String(s || '').trim().toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[.!?؟،,;:]+$/,'').replace(/\s+/g,' '); }
-function mrGlossary(text, source){
-  const map = source === 'ar' ? MR_GLOSSARY_AR_TL : MR_GLOSSARY_TL_AR;
-  const n = mrNorm(text);
+function lkLang(code){ return LK_LANGS.find(x => x.code === code) || LK_LANGS[0]; }
+function lkApiCode(code){ return lkLang(code).api; }
+function lkLabel(code){ const l = lkLang(code); return lang === 'ar' ? l.ar : l.en; }
+function lkRoomName(v){ return String(v || '').trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-_]/g,'').slice(0,64) || 'skyblue-ai-production'; }
+function lkIdentity(){
+  let dev = localStorage.getItem('aplc_livekit_device');
+  if(!dev){ dev = uid().slice(0,8); localStorage.setItem('aplc_livekit_device', dev); }
+  const base = (me() && (me().id || me().name)) || 'guest';
+  return String(base).toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,48) + '-' + dev;
+}
+function lkConfigured(){
+  if(!LiveKitClient) return {ready:false, reason:t('lkSdkMissing')};
+  const hasEndpoint = !!String(CFG.LIVEKIT_TOKEN_ENDPOINT || '').trim();
+  const hasTest = !!String(CFG.LIVEKIT_TEST_TOKEN || '').trim();
+  const hasUrl = !!String(CFG.LIVEKIT_URL || '').trim();
+  if(hasEndpoint) return {ready:true};
+  if(hasTest && hasUrl) return {ready:true};
+  return {ready:false, reason:t('lkSetup')};
+}
+async function lkFetchToken(){
+  const room = LK.roomName, identity = lkIdentity(), name = (me() && me().name) || 'AI Production';
+  if(CFG.LIVEKIT_TEST_TOKEN) return {token:CFG.LIVEKIT_TEST_TOKEN, url:CFG.LIVEKIT_URL};
+  const r = await fetch(CFG.LIVEKIT_TOKEN_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({room, identity, name})});
+  if(!r.ok) throw new Error(t('lkTokenFail') + ' HTTP ' + r.status);
+  const d = await r.json();
+  if(!d.token) throw new Error(t('lkTokenFail'));
+  return {token:d.token, url:d.url || CFG.LIVEKIT_URL};
+}
+function lkEvent(name){
+  const E = LiveKitClient && LiveKitClient.RoomEvent;
+  if(E && E[name]) return E[name];
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
+function lkAttachEvents(room){
+  room.on(lkEvent('TrackSubscribed'), () => lkRenderParticipants());
+  room.on(lkEvent('TrackUnsubscribed'), track => { try{ track.detach().forEach(el => el.remove()); }catch(e){} lkRenderParticipants(); });
+  room.on(lkEvent('ParticipantConnected'), () => lkRenderParticipants());
+  room.on(lkEvent('ParticipantDisconnected'), () => lkRenderParticipants());
+  room.on(lkEvent('DataReceived'), (payload, participant) => lkReceiveData(payload, participant));
+  room.on(lkEvent('Disconnected'), () => { LK.connected = false; LK.connecting = false; LK.screen = false; lkStopListening(); LK.status = t('lkDisconnected'); lkRender(); });
+  room.on(lkEvent('ConnectionStateChanged'), state => { if(state) LK.status = String(state); lkRender(); });
+}
+async function lkConnect(){
+  if(LK.connected || LK.connecting) return;
+  const cfg = lkConfigured();
+  if(!cfg.ready){ LK.status = cfg.reason; lkRender(); return; }
+  const input = $('#lk-room');
+  LK.roomName = lkRoomName(input ? input.value : LK.roomName);
+  localStorage.setItem('aplc_livekit_room', LK.roomName);
+  LK.connecting = true; LK.status = t('lkConnecting'); lkRender();
+  try{
+    const got = await lkFetchToken();
+    if(!got.url) throw new Error(t('lkSetup'));
+    const room = new LiveKitClient.Room({adaptiveStream:true, dynacast:true});
+    LK.room = room;
+    lkAttachEvents(room);
+    await room.connect(got.url, got.token);
+    LK.connected = true; LK.connecting = false;
+    await room.localParticipant.setCameraEnabled(true);
+    await room.localParticipant.setMicrophoneEnabled(true);
+    LK.cam = true; LK.mic = true; LK.screen = false; LK.status = t('lkConnected');
+  }catch(e){
+    LK.connected = false; LK.connecting = false; LK.room = null;
+    LK.status = t('lkConnectFail') + ': ' + (e.message || e);
+  }
+  lkRender();
+}
+async function lkDisconnect(update){
+  lkStopListening();
+  if(LK.room){ try{ await LK.room.disconnect(); }catch(e){} }
+  LK.room = null; LK.connected = false; LK.connecting = false; LK.screen = false;
+  if(update !== false){ LK.status = t('lkDisconnected'); lkRender(); }
+}
+async function lkToggleMic(){
+  if(!LK.room) return;
+  LK.mic = !LK.mic;
+  try{ await LK.room.localParticipant.setMicrophoneEnabled(LK.mic); }catch(e){ LK.mic = !LK.mic; LK.status = e.message || String(e); }
+  lkRender();
+}
+async function lkToggleCam(){
+  if(!LK.room) return;
+  LK.cam = !LK.cam;
+  try{ await LK.room.localParticipant.setCameraEnabled(LK.cam); }catch(e){ LK.cam = !LK.cam; LK.status = e.message || String(e); }
+  lkRender();
+}
+async function lkToggleScreen(){
+  if(!LK.room) return;
+  LK.screen = !LK.screen;
+  try{ await LK.room.localParticipant.setScreenShareEnabled(LK.screen); }catch(e){ LK.screen = !LK.screen; LK.status = e.message || String(e); }
+  lkRender();
+}
+function lkParticipantList(){
+  if(!LK.room) return [];
+  const arr = [{p:LK.room.localParticipant, local:true}];
+  LK.room.remoteParticipants.forEach(p => arr.push({p, local:false}));
+  return arr;
+}
+function lkTracksOfKind(participant, kind){
+  const out = [];
+  if(!participant || !participant.trackPublications) return out;
+  participant.trackPublications.forEach(pub => {
+    const tr = pub.track;
+    if(tr && (pub.kind === kind || tr.kind === kind)) out.push(tr);
+  });
+  return out;
+}
+function lkRenderParticipants(){
+  const grid = $('#lk-grid'); if(!grid) return;
+  const list = lkParticipantList();
+  if(!list.length){ grid.innerHTML = '<div class="lk-empty">' + esc(t('lkNoParticipants')) + '</div>'; return; }
+  grid.innerHTML = list.map((x,i) => `<div class="lk-tile"><video id="lk-video-${i}" autoplay playsinline ${x.local ? 'muted' : ''}></video><div class="lk-name">${esc(x.p.name || x.p.identity || '')}${x.local ? ' (' + esc(t('lkYou')) + ')' : ''}</div><div class="lk-audio" id="lk-audio-${i}"></div></div>`).join('');
+  list.forEach((x,i) => {
+    const v = $('#lk-video-' + i);
+    const vt = lkTracksOfKind(x.p, 'video')[0];
+    if(v && vt){ try{ vt.attach(v); }catch(e){} }
+    if(!x.local){
+      const holder = $('#lk-audio-' + i);
+      lkTracksOfKind(x.p, 'audio').forEach(tr => { try{ const el = tr.attach(); el.autoplay = true; holder.appendChild(el); }catch(e){} });
+    }
+  });
+}
+function lkNorm(s){ return String(s || '').trim().toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[.!?؟،,;:]+$/,'').replace(/\s+/g,' '); }
+function lkGlossary(text, source, target){
+  const map = LK_GLOSSARY[source + '|' + target] || {};
+  const n = lkNorm(text);
   if(map[n]) return map[n];
   let out = ' ' + n + ' '; let changed = false;
   Object.keys(map).sort((a,b)=>b.length-a.length).forEach(k => {
-    const needle = ' ' + mrNorm(k) + ' ';
+    const needle = ' ' + lkNorm(k) + ' ';
     if(out.includes(needle)){ out = out.split(needle).join(' ' + map[k] + ' '); changed = true; }
   });
   out = out.trim().replace(/\s+/g,' ');
-  return changed && mrNorm(out) !== n ? out : '';
+  return changed && lkNorm(out) !== n ? out : '';
 }
-async function mrTranslate(text, source, target){
+async function lkTranslate(text, source, target){
   const clean = String(text || '').trim(); if(!clean) return {text:'', provider:''};
+  if(source === target) return {text:clean, provider:'Same language'};
   try{
-    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=' + encodeURIComponent(source + '|' + target);
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=' + encodeURIComponent(lkApiCode(source) + '|' + lkApiCode(target));
     const r = await fetch(url);
     if(r.ok){
       const d = await r.json();
       const out = String((d.responseData && d.responseData.translatedText) || '').trim();
       const bad = /MYMEMORY WARNING|INVALID|QUERY LENGTH LIMIT|NO QUERY SPECIFIED/i.test(out);
-      if(out && !bad && mrNorm(out) !== mrNorm(clean)) return {text:out, provider:'MyMemory'};
+      if(out && !bad && lkNorm(out) !== lkNorm(clean)) return {text:out, provider:'MyMemory'};
     }
   }catch(e){}
-  const cfg = window.APP_CONFIG || {};
-  if(cfg.TRANSLATE_ENDPOINT){
+  if(CFG.TRANSLATE_ENDPOINT){
     try{
       const headers = {'Content-Type':'application/json'};
-      if(cfg.TRANSLATE_API_KEY) headers['Authorization'] = 'Bearer ' + cfg.TRANSLATE_API_KEY;
-      const r = await fetch(cfg.TRANSLATE_ENDPOINT, {method:'POST', headers, body:JSON.stringify({text:clean, source, target})});
+      if(CFG.TRANSLATE_API_KEY) headers['Authorization'] = 'Bearer ' + CFG.TRANSLATE_API_KEY;
+      const r = await fetch(CFG.TRANSLATE_ENDPOINT, {method:'POST', headers, body:JSON.stringify({text:clean, source, target})});
       if(r.ok){
         const d = await r.json();
         const out = String(d.translatedText || d.translation || d.text || '').trim();
@@ -600,217 +705,193 @@ async function mrTranslate(text, source, target){
       }
     }catch(e){}
   }
-  const g = mrGlossary(clean, source);
-  return g ? {text:g, provider:'قاموس اجتماعات محلي'} : {text:'', provider:''};
+  const g = lkGlossary(clean, source, target);
+  return g ? {text:g, provider:'Local glossary'} : {text:'', provider:''};
 }
-function mrAllVoices(){ return ('speechSynthesis' in window) ? speechSynthesis.getVoices() : []; }
-function mrVoicesFor(target){
-  const prefixes = target === 'ar' ? ['ar'] : ['fil','tl'];
-  return mrAllVoices().filter(v => prefixes.some(p => (v.lang || '').toLowerCase().startsWith(p)));
+function lkAllVoices(){ return ('speechSynthesis' in window) ? speechSynthesis.getVoices() : []; }
+function lkVoicesFor(target){
+  const prefixes = target === 'tl' ? ['fil','tl'] : [target];
+  return lkAllVoices().filter(v => prefixes.some(p => (v.lang || '').toLowerCase().startsWith(p)));
 }
-function mrHasFilipinoVoice(){ return mrVoicesFor('tl').length > 0; }
-function mrVoiceOptions(){
-  const vs = mrAllVoices().filter(v => /^(ar|fil|tl)/i.test(v.lang || ''));
-  return vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name===MR.voiceName?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">الصوت الافتراضي</option>';
+function lkVoiceOptions(){
+  const vs = lkVoicesFor(LK.target);
+  return vs.length ? vs.map(v => `<option value="${esc(v.name)}" ${v.name === LK.voiceName ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">' + esc(t('lkDefaultVoice')) + '</option>';
 }
-function mrSpeak(text, target){
-  if(!MR.speak || !text) return;
-  if(!('speechSynthesis' in window)){ MR.status = 'النطق غير مدعوم في هذا المتصفح؛ الترجمة تظهر نصًا فقط.'; mrRender(); return; }
+function lkSpeak(text, target){
+  if(!LK.speak || !text) return;
+  if(!('speechSynthesis' in window)){ LK.status = t('lkSpeechUnsupported'); lkRender(); return; }
   const u = new SpeechSynthesisUtterance(text);
-  const voices = mrVoicesFor(target);
-  const v = voices.find(x => x.name === MR.voiceName) || voices[0];
-  u.lang = target === 'ar' ? 'ar-EG' : 'fil-PH';
+  const voices = lkVoicesFor(target);
+  const v = voices.find(x => x.name === LK.voiceName) || voices[0];
+  u.lang = lkLang(target).tts;
   if(v){ u.voice = v; u.lang = v.lang; }
-  else if(target === 'tl'){ MR.status = 'لا يوجد صوت فلبيني على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق الفلبينية بدقة.'; }
+  else LK.status = t('lkNoVoice');
   speechSynthesis.speak(u);
-  mrRender();
+  lkRender();
 }
-function mrTime(iso){ try{ return new Date(iso).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }catch(e){ return ''; } }
-function mrLangLabel(code){ return code === 'ar' ? 'العربية' : 'الفلبينية'; }
-function mrLogHtml(){
-  return MR.log.slice(-80).map(e => `<div class="mr-entry"><div class="mr-meta"><b>${esc(e.sender)}</b><span>${esc(mrTime(e.at))}</span><span>${esc(mrLangLabel(e.source))} → ${esc(mrLangLabel(e.target))}</span>${e.provider?`<span>${esc(e.provider)}</span>`:''}</div><div class="mr-original">${esc(e.original)}</div><div class="mr-translated">${esc(e.translated)}</div></div>`).join('') || '<div class="small">لا مقاطع بعد. ادخل الغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.</div>';
+function lkTime(iso){ try{ return new Date(iso).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }catch(e){ return ''; } }
+function lkLogHtml(){
+  return LK.log.slice(-80).map(e => `<div class="lk-entry"><div class="lk-meta"><b>${esc(e.from)}</b><span>${esc(lkTime(e.ts))}</span><span>${esc(lkLabel(e.source))} → ${esc(lkLabel(e.target))}</span>${e.provider ? `<span>${esc(e.provider)}</span>` : ''}</div><div class="lk-original">${esc(e.original)}</div><div class="lk-translated">${esc(e.translated)}</div></div>`).join('') || '<div class="small">' + esc(t('lkNoEntries')) + '</div>';
 }
-function mrAddEntry(entry){ MR.log.push(entry); if(MR.log.length > 120) MR.log = MR.log.slice(-120); mrRender(); }
-async function mrBroadcast(entry){
-  if(!MR.channel || !MR.joined) return false;
+function lkAddEntry(entry){ LK.log.push(entry); if(LK.log.length > 120) LK.log = LK.log.slice(-120); lkRender(); }
+async function lkPublish(entry){
+  if(!LK.room || !LK.connected) return false;
+  const payload = {type:'speech', from:entry.from, source:entry.source, target:entry.target, original:entry.original, translated:entry.translated, ts:entry.ts};
+  const data = new TextEncoder().encode(JSON.stringify(payload));
+  try{ await LK.room.localParticipant.publishData(data, {reliable:true}); return true; }
+  catch(e){
+    try{
+      const kind = LiveKitClient.DataPacket_Kind && LiveKitClient.DataPacket_Kind.RELIABLE;
+      await LK.room.localParticipant.publishData(data, kind);
+      return true;
+    }catch(e2){ LK.status = t('lkDataFail') + ': ' + (e2.message || e2); return false; }
+  }
+}
+function lkReceiveData(payload, participant){
   try{
-    const status = await MR.channel.send({type:'broadcast', event:'speech', payload:entry});
-    if(status !== 'ok'){ MR.status = 'تعذر إرسال الترجمة لبقية الغرفة: ' + status; mrRender(); return false; }
-    return true;
-  }catch(e){ MR.status = 'تعذر إرسال الترجمة لبقية الغرفة: ' + e.message; mrRender(); return false; }
+    const msg = JSON.parse(new TextDecoder().decode(payload));
+    if(!msg || msg.type !== 'speech') return;
+    const entry = {from:msg.from || (participant && (participant.name || participant.identity)) || 'Participant', source:msg.source || '', target:msg.target || '', original:msg.original || '', translated:msg.translated || '', ts:msg.ts || new Date().toISOString(), provider:'LiveKit'};
+    if(!entry.original && !entry.translated) return;
+    lkAddEntry(entry);
+    lkSpeak(entry.translated, entry.target);
+  }catch(e){}
 }
-function mrReceive(payload){
-  if(!payload || payload.room !== MR.room) return;
-  const mine = me() && payload.senderId === me().id;
-  if(mine) return;
-  const entry = {id:payload.id || uid(), room:payload.room, sender:payload.sender || 'مشارك', senderId:payload.senderId || '', original:payload.original || '', translated:payload.translated || '', source:payload.source || '', target:payload.target || '', provider:payload.provider || '', at:payload.at || new Date().toISOString()};
-  if(!entry.original && !entry.translated) return;
-  mrAddEntry(entry);
-  mrSpeak(entry.translated, entry.target);
-}
-function mrClient(){
-  if(MR.client) return MR.client;
-  if(!LIVE){ MR.status = 'وضع التجربة المحلي: الترجمة تعمل على هذا الجهاز فقط حتى تضبط Supabase في config.js.'; return null; }
-  if(!(window.supabase && window.supabase.createClient)){ MR.status = 'مكتبة Supabase Realtime لم تُحمّل؛ الترجمة تعمل محليًا فقط. تحقق من الاتصال أو حدّث الصفحة.'; return null; }
-  MR.client = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
-  return MR.client;
-}
-async function mrLeave(){
-  mrStop();
-  MR.joined = false; MR.broadcastReady = false;
-  if(MR.channel && MR.client){ try{ await MR.client.removeChannel(MR.channel); }catch(e){} }
-  MR.channel = null;
-  MR.status = 'خرجت من الغرفة.';
-  mrRender();
-}
-async function mrJoin(){
-  const input = $('#mr-room');
-  MR.room = mrRoomName(input ? input.value : MR.room);
-  localStorage.setItem('aplc_room', MR.room);
-  if(MR.joined && MR.channel){ MR.status = 'أنت داخل الغرفة بالفعل.'; mrRender(); return; }
-  const client = mrClient();
-  if(!client){ MR.joined = true; MR.broadcastReady = false; mrRender(); return; }
-  MR.channel = client.channel('meeting-room:' + MR.room, {config:{broadcast:{self:false}}});
-  MR.channel.on('broadcast', {event:'speech'}, msg => mrReceive(msg.payload));
-  MR.status = 'جارٍ الاتصال بالغرفة…'; mrRender();
-  MR.channel.subscribe(status => {
-    if(status === 'SUBSCRIBED'){ MR.joined = true; MR.broadcastReady = true; MR.status = 'متصل بالغرفة — الترجمة تصل لبقية المشاركين.'; }
-    else if(status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED'){ MR.broadcastReady = false; MR.status = 'تعذر اتصال Realtime بالغرفة؛ الترجمة المحلية ما زالت متاحة.'; }
-    mrRender();
-  });
-}
-async function mrHandleFinal(text){
+async function lkHandleFinal(text){
   const clean = String(text || '').trim(); if(!clean) return;
-  MR.interim = '';
-  const source = mrSource(), target = mrTarget();
-  const tr = await mrTranslate(clean, source, target);
-  if(!tr.text){ MR.status = 'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.'; mrRender(); return; }
-  const entry = {id:uid(), room:MR.room, sender:(me() && me().name) || 'أنا', senderId:(me() && me().id) || '', original:clean, translated:tr.text, source, target, provider:tr.provider, at:new Date().toISOString()};
-  mrAddEntry(entry);
-  const sent = await mrBroadcast(entry);
-  if(!sent && !MR.joined) mrSpeak(entry.translated, entry.target);
-  if(sent) MR.status = 'أُرسلت الترجمة إلى الغرفة.';
-  mrRender();
+  LK.interim = '';
+  const tr = await lkTranslate(clean, LK.source, LK.target);
+  if(!tr.text){ LK.status = t('lkTranslateFail'); lkRender(); return; }
+  const entry = {from:(me() && me().name) || 'Me', source:LK.source, target:LK.target, original:clean, translated:tr.text, ts:new Date().toISOString(), provider:tr.provider};
+  lkAddEntry(entry);
+  const sent = await lkPublish(entry);
+  if(sent) LK.status = t('lkSent');
+  else { LK.status = t('lkLocalOnly'); lkSpeak(entry.translated, entry.target); }
+  lkRender();
 }
-function mrStart(langOverride){
+function lkStartListening(langOverride){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ MR.status = 'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.'; mrRender(); return; }
-  if(MR.listening) return;
-  const source = mrSource();
-  const recLang = langOverride || (source === 'ar' ? 'ar-EG' : 'fil-PH');
+  if(!SR){ LK.status = t('lkSpeechUnsupported'); lkRender(); return; }
+  if(LK.listening) return;
+  const meta = lkLang(LK.source);
+  const recLang = langOverride || meta.rec;
   const rec = new SR();
   rec.lang = recLang; rec.continuous = true; rec.interimResults = true;
   rec.onresult = e => {
     let interim = '';
     for(let i = e.resultIndex; i < e.results.length; i++){
       const tx = e.results[i][0].transcript;
-      if(e.results[i].isFinal) mrHandleFinal(tx); else interim += tx;
+      if(e.results[i].isFinal) lkHandleFinal(tx); else interim += tx;
     }
-    MR.interim = interim; mrRender();
+    LK.interim = interim; lkRender();
   };
   rec.onerror = e => {
-    if(source === 'tl' && recLang === 'fil-PH' && (e.error === 'language-not-supported' || e.error === 'service-not-allowed')){
-      MR.status = 'fil-PH غير متاحة هنا؛ أجرّب tl-PH…'; MR.listening = false; mrRender();
-      setTimeout(() => { if(MR.wantListening) mrStart('tl-PH'); }, 180); return;
+    if(LK.source === 'tl' && recLang === 'fil-PH' && meta.fallbackRec && (e.error === 'language-not-supported' || e.error === 'service-not-allowed')){
+      LK.listening = false; lkRender();
+      setTimeout(() => { if(LK.wantListening) lkStartListening(meta.fallbackRec); }, 180);
+      return;
     }
-    if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){ MR.wantListening = false; MR.status = 'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.'; }
-    else if(e.error !== 'no-speech' && e.error !== 'aborted'){ MR.status = 'خطأ في التعرف على الصوت: ' + e.error; }
-    MR.listening = false; mrRender();
+    if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){ LK.wantListening = false; LK.status = t('lkMicDenied'); }
+    else if(e.error !== 'no-speech' && e.error !== 'aborted'){ LK.status = t('lkSpeechError') + ': ' + e.error; }
+    LK.listening = false; lkRender();
   };
   rec.onend = () => {
-    MR.listening = false; mrRender();
-    if(MR.wantListening) setTimeout(() => { if(MR.wantListening && !MR.listening) mrStart(recLang); }, 250);
+    LK.listening = false; lkRender();
+    if(LK.wantListening) setTimeout(() => { if(LK.wantListening && !LK.listening) lkStartListening(recLang); }, 250);
   };
-  MR.rec = rec; MR.recLang = recLang; MR.wantListening = true; MR.listening = true;
-  MR.status = source === 'ar' ? 'جارٍ الاستماع بالعربية… تحدث الآن.' : 'جارٍ الاستماع بالفلبينية… تحدث الآن.';
-  try{ rec.start(); }catch(e){ MR.listening = false; MR.wantListening = false; MR.status = 'تعذر بدء الاستماع: ' + e.message; }
-  mrRender();
+  LK.rec = rec; LK.recLang = recLang; LK.wantListening = true; LK.listening = true; LK.status = t('lkListening');
+  try{ rec.start(); }catch(e){ LK.listening = false; LK.wantListening = false; LK.status = t('lkSpeechError') + ': ' + e.message; }
+  lkRender();
 }
-function mrStop(){ MR.wantListening = false; if(MR.rec){ try{ MR.rec.stop(); }catch(e){} } MR.listening = false; if(MR.status.startsWith('جارٍ الاستماع')) MR.status = 'توقف الاستماع.'; mrRender(); }
-function mrSetDir(d){ if(MR.listening) mrStop(); MR.dir = d; MR.interim = ''; mrRender(); }
-function mrManual(){ const v = $('#mr-manual'); if(v && v.value.trim()){ const tx = v.value; v.value = ''; mrHandleFinal(tx); } }
-function mrSetRoomFromInput(){ const input = $('#mr-room'); MR.room = mrRoomName(input ? input.value : MR.room); localStorage.setItem('aplc_room', MR.room); if(MR.videoOpen) mrToggleVideo(true); mrRender(); }
-function mrJitsiUrl(){ return 'https://meet.jit.si/' + encodeURIComponent(MR.room); }
-function mrVideoHtml(){
-  const name = encodeURIComponent((me() && me().name) || 'AI Production');
-  const src = mrJitsiUrl() + '#config.prejoinPageEnabled=false&userInfo.displayName="' + name + '"';
-  return `<iframe class="mr-frame" src="${src}" title="Jitsi video meeting" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen></iframe>`;
+function lkStopListening(){
+  LK.wantListening = false;
+  if(LK.rec){ try{ LK.rec.stop(); }catch(e){} }
+  LK.listening = false;
+  if(LK.status === t('lkListening')) LK.status = t('lkStopped');
 }
-function mrToggleVideo(open){
-  MR.videoOpen = !!open;
-  const wrap = $('#mr-video-wrap'); if(wrap) wrap.innerHTML = MR.videoOpen ? mrVideoHtml() : '<div class="mr-video-placeholder">الفيديو مغلق داخل التطبيق. افتحه هنا أو في تبويب جديد.</div>';
-  const openBtn = $('#mr-video-open'), closeBtn = $('#mr-video-close');
-  if(openBtn) openBtn.style.display = MR.videoOpen ? 'none' : '';
-  if(closeBtn) closeBtn.style.display = MR.videoOpen ? '' : 'none';
+function lkSetSource(v){ if(LK.listening) lkStopListening(); LK.source = v; localStorage.setItem('aplc_lk_source', v); LK.interim = ''; lkRender(); }
+function lkSetTarget(v){ LK.target = v; localStorage.setItem('aplc_lk_target', v); lkRender(); }
+function lkManual(){ const v = $('#lk-manual'); if(v && v.value.trim()){ const tx = v.value; v.value = ''; lkHandleFinal(tx); } }
+function lkRender(){
+  const st = $('#lk-status'), conn = $('#lk-conn'), interim = $('#lk-interim'), log = $('#lk-log'), room = $('#lk-room');
+  const connectBtn = $('#lk-connect-btn'), disconnectBtn = $('#lk-disconnect-btn'), listenBtn = $('#lk-listen-btn');
+  const micBtn = $('#lk-mic-btn'), camBtn = $('#lk-cam-btn'), screenBtn = $('#lk-screen-btn'), voice = $('#lk-voice');
+  if(st) st.textContent = LK.status || '';
+  if(conn) conn.textContent = LK.connected ? t('lkConnected') : (LK.connecting ? t('lkConnecting') : t('lkDisconnected'));
+  if(interim) interim.textContent = LK.interim || '—';
+  if(log) log.innerHTML = lkLogHtml();
+  if(room && document.activeElement !== room) room.value = LK.roomName;
+  if(connectBtn){ connectBtn.disabled = !lkConfigured().ready || LK.connected || LK.connecting; connectBtn.textContent = LK.connecting ? t('lkConnecting') : t('lkConnect'); }
+  if(disconnectBtn) disconnectBtn.disabled = !LK.connected && !LK.connecting;
+  if(listenBtn) listenBtn.textContent = LK.listening ? t('lkListenStop') : t('lkListenStart');
+  if(micBtn){ micBtn.disabled = !LK.connected; micBtn.textContent = LK.mic ? t('lkMicOff') : t('lkMicOn'); }
+  if(camBtn){ camBtn.disabled = !LK.connected; camBtn.textContent = LK.cam ? t('lkCamOff') : t('lkCamOn'); }
+  if(screenBtn){ screenBtn.disabled = !LK.connected; screenBtn.textContent = LK.screen ? t('lkScreenStop') : t('lkScreenStart'); }
+  if(voice) voice.innerHTML = lkVoiceOptions();
+  lkRenderParticipants();
 }
-function mrRender(){
-  const st = $('#mr-status'), listen = $('#mr-listen-btn'), join = $('#mr-join-btn'), interim = $('#mr-interim'), log = $('#mr-log'), conn = $('#mr-conn'), room = $('#mr-room');
-  if(st) st.textContent = MR.status || '';
-  if(listen) listen.textContent = MR.listening ? 'إيقاف الاستماع' : 'بدء الاستماع';
-  if(join) join.textContent = MR.joined ? 'خروج من الغرفة' : 'دخول الغرفة';
-  if(interim) interim.textContent = MR.interim || '—';
-  if(log) log.innerHTML = mrLogHtml();
-  if(conn) conn.textContent = MR.broadcastReady ? 'Realtime متصل' : (MR.joined ? 'محلي فقط' : 'غير متصل');
-  if(room && document.activeElement !== room) room.value = MR.room;
-  const a = $('#mr-dir-ar'), b = $('#mr-dir-tl');
-  if(a) a.className = 'btn ' + (MR.dir === 'ar-tl' ? '' : 'ghost');
-  if(b) b.className = 'btn ' + (MR.dir === 'tl-ar' ? '' : 'ghost');
+function lkAfterRender(){ lkRender(); }
+function lkLangOptions(selected){
+  return LK_LANGS.map(l => `<option value="${l.code}" ${selected === l.code ? 'selected' : ''}>${esc(lkLabel(l.code))}</option>`).join('');
 }
-function mrCard(){
+function lkCard(){
+  const cfg = lkConfigured();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const hasTts = 'speechSynthesis' in window;
-  const realtimeMissing = LIVE && !(window.supabase && window.supabase.createClient);
-  return `<div class="card mr-card"><h3>غرفة اجتماعات لايف — فيديو وترجمة صوتية عربي ⇄ فلبيني</h3>
-  <p class="small">الفيديو أساسي داخل الغرفة عبر Jitsi بنفس كود الغرفة، وتتحكم في الكاميرا والميكروفون ومشاركة الشاشة من داخل Jitsi. الترجمة الصوتية تتم داخل التطبيق: يسمع كلامك، يترجمه، يرسله لبقية المشاركين عبر Supabase Realtime، وينطقه عندهم بلغة المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة، وليست مثالية دائمًا.</p>
-  ${!SR ? '<div class="notice">التعرف على الصوت غير مدعوم في هذا المتصفح. استخدم Chrome أو Edge على HTTPS، أو استخدم الإدخال اليدوي أدناه.</div>' : ''}
-  ${!hasTts ? '<div class="notice">نطق الترجمة غير مدعوم في هذا المتصفح؛ ستظهر الترجمة نصًا فقط.</div>' : ''}
-  ${hasTts && !mrHasFilipinoVoice() ? '<div class="notice">لا يوجد صوت فلبيني واضح على هذا الجهاز؛ قد لا تُنطق الفلبينية بدقة هنا. جرّب جهازًا/متصفحًا فيه صوت fil-PH أو tl-PH.</div>' : ''}
-  ${realtimeMissing ? '<div class="notice">مكتبة Supabase Realtime لم تُحمّل؛ الفيديو والترجمة المحلية يعملان، لكن إرسال الترجمة بين الأجهزة يحتاج تحميل المكتبة.</div>' : ''}
-  <div class="form-grid"><div><label>اسم/كود الغرفة</label><input id="mr-room" value="${esc(MR.room)}" onchange="mrSetRoomFromInput()"></div>
-  <div><label>اتصال الترجمة</label><div class="vt-box" id="mr-conn">${MR.broadcastReady?'Realtime متصل':(MR.joined?'محلي فقط':'غير متصل')}</div></div></div>
-  <div class="row" style="margin-top:10px">
-    <button class="btn" id="mr-join-btn" onclick="MR.joined?mrLeave():mrJoin()">${MR.joined?'خروج من الغرفة':'دخول الغرفة'}</button>
-    <button class="btn ${MR.dir==='ar-tl'?'':'ghost'}" id="mr-dir-ar" onclick="mrSetDir('ar-tl')">العربية → الفلبينية</button>
-    <button class="btn ${MR.dir==='tl-ar'?'':'ghost'}" id="mr-dir-tl" onclick="mrSetDir('tl-ar')">الفلبينية → العربية</button>
-    <button class="btn" id="mr-listen-btn" onclick="MR.listening?mrStop():mrStart()">${MR.listening?'إيقاف الاستماع':'بدء الاستماع'}</button>
-    <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" style="width:auto" ${MR.speak?'checked':''} onchange="MR.speak=this.checked"> النطق التلقائي عند الاستقبال</label>
+  const hasVoice = lkVoicesFor(LK.target).length > 0;
+  return `<div class="card lk-card"><h3>${t('lkTitle')}</h3>
+  <p class="small">${t('lkIntro')}</p>
+  ${!cfg.ready ? `<div class="notice">${esc(cfg.reason)}</div>` : ''}
+  ${!SR ? `<div class="notice">${t('lkSpeechUnsupported')}</div>` : ''}
+  ${!hasTts ? `<div class="notice">${t('lkNoVoice')}</div>` : ''}
+  ${hasTts && !hasVoice ? `<div class="notice">${t('lkNoVoice')}</div>` : ''}
+  <div class="form-grid">
+    <div><label>${t('lkRoom')}</label><input id="lk-room" value="${esc(LK.roomName)}" onchange="LK.roomName=lkRoomName(this.value);localStorage.setItem('aplc_livekit_room',LK.roomName);lkRender()"></div>
+    <div><label>${t('lkParticipant')}</label><div class="vt-box">${esc((me() && me().name) || '—')}</div></div>
+    <div><label>${t('lkConnection')}</label><div class="vt-box" id="lk-conn">${LK.connected ? t('lkConnected') : (LK.connecting ? t('lkConnecting') : t('lkDisconnected'))}</div></div>
+    <div><label>${t('lkSource')}</label><select id="lk-source" onchange="lkSetSource(this.value)">${lkLangOptions(LK.source)}</select></div>
+    <div><label>${t('lkTarget')}</label><select id="lk-target" onchange="lkSetTarget(this.value)">${lkLangOptions(LK.target)}</select></div>
   </div>
-  <label>صوت النطق</label><select id="mr-voice" onchange="MR.voiceName=this.value">${mrVoiceOptions()}</select>
-  <div class="mr-video-head"><h3>فيديو الاجتماع</h3><div class="row">
-    <button class="btn" id="mr-video-open" onclick="mrToggleVideo(true)" style="display:${MR.videoOpen?'none':''}">فتح الفيديو داخل التطبيق</button>
-    <button class="btn ghost" id="mr-video-close" onclick="mrToggleVideo(false)" style="display:${MR.videoOpen?'':'none'}">إغلاق الفيديو</button>
-    <a class="btn ghost" href="${mrJitsiUrl()}" target="_blank" rel="noopener">فتح الفيديو في تبويب جديد</a>
-  </div></div>
-  <div id="mr-video-wrap">${MR.videoOpen ? mrVideoHtml() : '<div class="mr-video-placeholder">الفيديو مغلق داخل التطبيق. افتحه هنا أو في تبويب جديد.</div>'}</div>
-  <div class="small">إذا منع المتصفح التضمين أو لم تظهر الكاميرا داخل الإطار، استخدم «فتح الفيديو في تبويب جديد» بنفس كود الغرفة، واترك صفحة التطبيق مفتوحة للترجمة.</div>
-  <label>النص الجاري سماعه</label><div class="vt-box" id="mr-interim">${esc(MR.interim || '—')}</div>
-  <div class="small" id="mr-status">${esc(MR.status || '')}</div>
-  <label>تجربة يدوية / إرسال نص للغرفة</label>
-  <div class="row"><input id="mr-manual" placeholder="اكتب عبارة عربية أو فلبينية حسب الاتجاه" style="flex:1"><button class="btn ghost" onclick="mrManual()">ترجم وأرسل</button><button class="btn ghost" onclick="MR.log=[];mrRender()">مسح السجل</button></div>
-  <h3>سجل المحادثة</h3><div class="mr-log" id="mr-log">${mrLogHtml()}</div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="lk-connect-btn" onclick="lkConnect()" ${!cfg.ready || LK.connected || LK.connecting ? 'disabled' : ''}>${LK.connecting ? t('lkConnecting') : t('lkConnect')}</button>
+    <button class="btn ghost" id="lk-disconnect-btn" onclick="lkDisconnect()" ${!LK.connected && !LK.connecting ? 'disabled' : ''}>${t('lkDisconnect')}</button>
+    <button class="btn ghost" id="lk-mic-btn" onclick="lkToggleMic()" ${!LK.connected ? 'disabled' : ''}>${LK.mic ? t('lkMicOff') : t('lkMicOn')}</button>
+    <button class="btn ghost" id="lk-cam-btn" onclick="lkToggleCam()" ${!LK.connected ? 'disabled' : ''}>${LK.cam ? t('lkCamOff') : t('lkCamOn')}</button>
+    <button class="btn ghost" id="lk-screen-btn" onclick="lkToggleScreen()" ${!LK.connected ? 'disabled' : ''}>${LK.screen ? t('lkScreenStop') : t('lkScreenStart')}</button>
+    <button class="btn" id="lk-listen-btn" onclick="LK.listening?lkStopListening():lkStartListening()">${LK.listening ? t('lkListenStop') : t('lkListenStart')}</button>
+    <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" style="width:auto" ${LK.speak ? 'checked' : ''} onchange="LK.speak=this.checked"> ${t('lkSpeakAuto')}</label>
+  </div>
+  <label>${t('lkVoice')}</label><select id="lk-voice" onchange="LK.voiceName=this.value">${lkVoiceOptions()}</select>
+  <h3>${t('lkVideo')}</h3>
+  <div class="lk-grid" id="lk-grid"><div class="lk-empty">${t('lkNoParticipants')}</div></div>
+  <label>${t('lkInterim')}</label><div class="vt-box" id="lk-interim">${esc(LK.interim || '—')}</div>
+  <div class="small" id="lk-status">${esc(LK.status || '')}</div>
+  <label>${t('lkManual')}</label>
+  <div class="row"><input id="lk-manual" placeholder="${t('lkManualPlaceholder')}" style="flex:1"><button class="btn ghost" onclick="lkManual()">${t('lkTranslateSend')}</button><button class="btn ghost" onclick="LK.log=[];lkRender()">${t('lkClearLog')}</button></div>
+  <h3>${t('lkLog')}</h3><div class="lk-log" id="lk-log">${lkLogHtml()}</div>
   </div>`;
 }
-if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => { const sel = $('#mr-voice'); if(sel) sel.innerHTML = mrVoiceOptions(); }; }
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => { const sel = $('#lk-voice'); if(sel) sel.innerHTML = lkVoiceOptions(); }; }
 function vMeetings(){
-  return mrCard() + `<div class="card"><h3>ساعات المدن</h3><div class="clocks" style="color:var(--text)">
+  return lkCard() + `<div class="card"><h3>${t('cityClocks')}</h3><div class="clocks" style="color:var(--text)">
     <div><div class="c">Cairo</div><div class="t" data-clock="Africa/Cairo">--:--:--</div></div>
     <div><div class="c">Manila</div><div class="t" data-clock="Asia/Manila">--:--:--</div></div>
     <div><div class="c">Dubai</div><div class="t" data-clock="Asia/Dubai">--:--:--</div></div></div>
-  <h3>مكتشف التداخل (بتوقيت القاهرة)</h3><div class="small">أخضر: الكل داخل 09:00–18:00 · أصفر: داخل 07:00–21:00 · باهت: تجنّب</div>
+  <h3>${t('overlapTitle')}</h3><div class="small">${t('overlapHint')}</div>
   <div class="overlap">${overlapCells().map(x => `<div class="cell ${x.cls}"><b>${String(x.c).padStart(2,'0')}:00</b><br>Manila ${String(x.m).padStart(2,'0')}:00<br>Dubai ${String(x.db).padStart(2,'0')}:00</div>`).join('')}</div></div>
-  <div class="card"><h3>الاجتماعات</h3>
+  <div class="card"><h3>${t('meetingsTitle')}</h3>
   ${(D.meetings||[]).map(m => `<div class="shot"><div class="desc">${esc(m.title)}</div><div class="small">${esc(m.notes||'')}</div>
     ${(D.meeting_actions||[]).filter(a=>a.meeting_id===m.id).map(a=>`<div class="row"><label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" ${a.done?'checked':''} onchange="act('save_meeting_action',{id:'${a.id}',done:this.checked})"> ${esc(a.text)}</label></div>`).join('')}
     ${(D.meeting_captions||[]).filter(c=>c.meeting_id===m.id).map(c=>`<div class="small">🎙 ${esc(c.speaker)}: ${esc(c.text)}${c.translated?' → '+esc(c.translated):''}</div>`).join('')}
-    <div class="row" style="margin-top:8px"><input id="ma-${m.id}" placeholder="مهمة متابعة" style="flex:1"><button class="btn ghost" onclick="act('save_meeting_action',{meeting_id:'${m.id}',text:$('#ma-${m.id}').value})">إضافة</button></div>
-    <label>كابشن (النص)</label><input id="cap-${m.id}">
-    <label>الترجمة</label><input id="capt-${m.id}">
-    <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('add_caption',{meeting_id:'${m.id}',text:$('#cap-${m.id}').value,translated:$('#capt-${m.id}').value})">إضافة كابشن</button>
-    ${isLead()?`<button class="btn ghost" onclick="act('delete_meeting',{id:'${m.id}'})">حذف الاجتماع</button>`:''}</div>
-    <div class="small">سجل غرفة الاجتماعات أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.</div>
-  </div>`).join('') || '<div class="small">لا اجتماعات.</div>'}
-  ${isLead() ? `<h3>اجتماع جديد</h3><div class="form-grid"><div><label>العنوان</label><input id="mt-title"></div><div><label>ملاحظات</label><input id="mt-notes"></div></div>
-  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_meeting',{title:$('#mt-title').value,notes:$('#mt-notes').value})">إضافة</button></div>` : ''}
+    <div class="row" style="margin-top:8px"><input id="ma-${m.id}" placeholder="${t('followTask')}" style="flex:1"><button class="btn ghost" onclick="act('save_meeting_action',{meeting_id:'${m.id}',text:$('#ma-${m.id}').value})">${t('add')}</button></div>
+    <label>${t('captionText')}</label><input id="cap-${m.id}">
+    <label>${t('captionTranslation')}</label><input id="capt-${m.id}">
+    <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('add_caption',{meeting_id:'${m.id}',text:$('#cap-${m.id}').value,translated:$('#capt-${m.id}').value})">${t('addCaption')}</button>
+    ${isLead()?`<button class="btn ghost" onclick="act('delete_meeting',{id:'${m.id}'})">${t('deleteMeeting')}</button>`:''}</div>
+    <div class="small">${t('savedCaptionsNote')}</div>
+  </div>`).join('') || '<div class="small">' + t('noMeetings') + '</div>'}
+  ${isLead() ? `<h3>${t('newMeeting')}</h3><div class="form-grid"><div><label>${t('title')}</label><input id="mt-title"></div><div><label>${t('notes')}</label><input id="mt-notes"></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_meeting',{title:$('#mt-title').value,notes:$('#mt-notes').value})">${t('add')}</button></div>` : ''}
   </div>`;
 }
 /* ---------------- Reports ---------------- */
